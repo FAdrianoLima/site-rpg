@@ -225,7 +225,10 @@ export function criarDadosIniciaisCyberpunk() {
     // Mantido para compatibilidade com fichas antigas.
     // O valor exibido será sempre calculado pela Constituição.
     pvMaximoCyberpunk: 0,
-    pvAtualCyberpunk: 0,
+    // Pontos de Estamina atuais.
+    peAtualCyberpunk: 0,
+
+    // Perícias personalizadas do personagem.
     pvRegioesCyberpunkAtuais,
 
     stressCyberpunk: {
@@ -241,6 +244,7 @@ export function criarDadosIniciaisCyberpunk() {
     ajustesPericiasCyberpunk: {},
     formulasCyberpunk: {},
     habilidadesCyberpunk: [],
+    periciasPersonalizadasCyberpunk: [],
     cyberwareCyberpunk: [],
   };
 }

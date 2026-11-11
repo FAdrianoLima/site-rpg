@@ -274,10 +274,37 @@ export default function FichaPersonagem() {
               ...iniciaisCyberpunk.sanidadeCyberpunk,
               ...(dadosCarregados.sanidadeCyberpunk || {}),
             },
+
+            ajustesPericiasCyberpunk: {
+              ...iniciaisCyberpunk.ajustesPericiasCyberpunk,
+              ...(dadosCarregados.ajustesPericiasCyberpunk || {}),
+            },
+
+            formulasCyberpunk: {
+              ...iniciaisCyberpunk.formulasCyberpunk,
+              ...(dadosCarregados.formulasCyberpunk || {}),
+            },
+
+            habilidadesCyberpunk: Array.isArray(
+              dadosCarregados.habilidadesCyberpunk,
+            )
+              ? dadosCarregados.habilidadesCyberpunk
+              : [],
+
+            cyberwareCyberpunk: Array.isArray(
+              dadosCarregados.cyberwareCyberpunk,
+            )
+              ? dadosCarregados.cyberwareCyberpunk
+              : [],
+
+            // Compatibilidade com fichas criadas antes do PE atual.
+            peAtualCyberpunk: dadosCarregados.peAtualCyberpunk ?? 0,
           });
         } else {
           setDados(dadosCarregados);
         }
+
+        setPodeEditar(admin || dono || mestreDaMesa);
 
         setPodeEditar(admin || dono || mestreDaMesa);
       } catch (error) {
