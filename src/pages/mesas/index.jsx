@@ -538,6 +538,14 @@ export default function MesasPage() {
                             : "Arquivar"}
                         </Button>
 
+                        <Button
+                          size="small"
+                          variant="contained"
+                          onClick={() => router.push(`/mesas/${mesa.id}`)}
+                        >
+                          Painel do mestre
+                        </Button>
+
                         {ehAdmin && (
                           <IconButton
                             aria-label={`Excluir mesa ${mesa.nome}`}

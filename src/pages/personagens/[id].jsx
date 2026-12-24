@@ -38,6 +38,8 @@ import NoDieSheet from "../../data/NoDieSheet";
 import CyberpunkSheet from "../../data/CyberpunkSheet";
 import { criarDadosIniciaisCyberpunk } from "../../data/cyberpunk";
 
+import NotasMestre from "../../components/NotasMestre";
+
 const CORES = {
   painel: "#15131D",
   borda: "rgba(196, 181, 253, 0.14)",
@@ -129,6 +131,8 @@ export default function FichaPersonagem() {
   const [erro, setErro] = React.useState("");
   const [sucesso, setSucesso] = React.useState("");
   const [podeEditar, setPodeEditar] = React.useState(false);
+
+  const [souMestre, setSouMestre] = React.useState(false);
 
   React.useEffect(() => {
     if (!router.isReady || typeof id !== "string") return;
@@ -304,6 +308,7 @@ export default function FichaPersonagem() {
           setDados(dadosCarregados);
         }
 
+        setSouMestre(admin || mestreDaMesa);
         setPodeEditar(admin || dono || mestreDaMesa);
 
         setPodeEditar(admin || dono || mestreDaMesa);
@@ -558,6 +563,10 @@ export default function FichaPersonagem() {
           <Alert severity="success" sx={{ mb: 2 }}>
             {sucesso}
           </Alert>
+        )}
+
+        {souMestre && ficha.mesaId && (
+          <NotasMestre mesaId={ficha.mesaId} fichaId={ficha.id} />
         )}
 
         <Box component="form" onSubmit={salvar}>
