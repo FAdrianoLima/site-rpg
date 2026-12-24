@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useRouter } from "next/router";
 
 import {
   Alert,
@@ -49,6 +50,8 @@ const formularioInicial = {
 };
 
 export default function MesasPage() {
+  const router = useRouter();
+
   const [usuario, setUsuario] = React.useState(null);
   const [mesas, setMesas] = React.useState([]);
   const [formulario, setFormulario] = React.useState(formularioInicial);
