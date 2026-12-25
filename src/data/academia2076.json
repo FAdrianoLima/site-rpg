@@ -1,0 +1,948 @@
+{
+  "id": "academia2076",
+  "nome": "2076 - Academia e Esquadrões",
+  "npcs": [
+    {
+      "id": "C-01",
+      "nome": "Lorena Vasques Peixoto",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Alfa",
+      "grupo": "Turma Alfa",
+      "foto": "",
+      "segredos": "16 anos, Cidade Acolhida de Foz (Foz do Iguaçu), Brasil\nFamília: mãe Marisol (enfermeira paraguaia refugiada), pai Paulo (caminhoneiro), irmão caçula Beto.\nHistória: Nascida num Cinturão de Acolhimento, tem a maior Ressonância da turma (71) e vive provando que filho de refugiado também pilota. Rivaliza com Nikita (U-01). Joga para: si mesma. Segredo: a mãe mora numa comuna da Comunhão da Luz, e Lorena paga o aluguel dela com o soldo, sem contar a ninguém.",
+      "prompt": "Portrait of a young cadet who looks about 18, Paraguayan-Brazilian mixed features, wavy dark brown hair in a short braid, tan skin, determined stare, slate-gray pilot suit with orange stripes, worn trainee helmet under her arm, hangar background, {STYLE}"
+    },
+    {
+      "id": "C-02",
+      "nome": "Tomás Aguirre Salvatierra",
+      "papel": "1º ano · Prancheta · Noviço (modelista)",
+      "local": "Turma Beta",
+      "grupo": "Turma Beta",
+      "foto": "",
+      "segredos": "17 anos, Mendoza, Argentina\nFamília: pai Ramiro (veterano do Prata, perneta), mãe Elsa (professora), avó em Montevidéu.\nHistória: Desenha muralhas e simula cercos por hobby. Joga para: os Anexados do Prata. Entrega “cartas de saudade” que são mensagens da rede autonomista, sem saber o que dizem. Troca bilhetes com Inês (E-02).",
+      "prompt": "Portrait of a young cadet who looks about 18, Argentine features with Andean ancestry, messy black hair, thin build, ink-stained fingers, cream cadet jacket with cyan trim, holding a rolled blueprint, hangar corner, {STYLE}"
+    },
+    {
+      "id": "C-03",
+      "nome": "Iara Costa Tupinambá",
+      "papel": "2º ano · Forja · Ferreiro",
+      "local": "Esquadrão Trindade",
+      "grupo": "Esquadrão Trindade",
+      "foto": "",
+      "segredos": "17 anos, Belém, Brasil\nFamília: pai Raul (engenheiro, morto em 2072 numa sabotagem do Olho Quieto), mãe ceramista Tupinambá.\nHistória: A mais engenhosa do 2º ano. Anota nomes de psiônicos que frequentam a Vila dos Esporos e guarda a chave de ferramentas do pai. Joga para: a justiça: quer provas, não vingança. Olha para Seo-jun (T-03) e disfarça.",
+      "prompt": "Portrait of a young cadet who looks about 18, Indigenous Brazilian (Tupinambá) and mixed features, straight black hair tied up, red clay paint line on the cheek, charcoal coverall with welder-yellow trim, a worn key on a cord, focused expression, workshop, {STYLE}"
+    },
+    {
+      "id": "C-04",
+      "nome": "Davi Nascimento Lacerda",
+      "papel": "2º ano · Vanguarda · Boitatá",
+      "local": "Esquadrão Boitatá",
+      "grupo": "Esquadrão Boitatá",
+      "foto": "",
+      "segredos": "18 anos, Salvador, Brasil\nFamília: criado pela avó, Dona Zefa; a mãe morreu na Guerra do Prata; pai desconhecido.\nHistória: Calado, mãos firmes, pilota Boitatá desde os 15. Joga para: a SABIÁ, que o recrutou para anotar qualquer anomalia nas Sementes dos colegas. Ele não sabe por que a SABIÁ quer saber.",
+      "prompt": "Portrait of a young cadet who looks about 19, Afro-Brazilian, short curly hair, calm steady gaze, slate-gray pilot suit with orange stripes, flameserpent patch on the shoulder, standing before a mech with exposed hydraulics, {STYLE}"
+    },
+    {
+      "id": "C-05",
+      "nome": "Marina Quintana Delgado",
+      "papel": "3º ano · Vanguarda · Aríete",
+      "local": "Esquadrão Gume",
+      "grupo": "Esquadrão Gume",
+      "foto": "",
+      "segredos": "19 anos, Montevidéu, Uruguai\nFamília: mãe artesã; pai argentino, desaparecido na guerra.\nHistória: Teimosa, trata o Aríete como arma pessoal e simpatiza com os Anexados do Prata. Joga para: si e para Arjun Venkataraman (L-05), com quem namora em segredo.",
+      "prompt": "Portrait of a young cadet who looks about 20, Uruguayan features of European and Afro-Uruguayan ancestry, cropped brown hair, jaw set with stubbornness, slate-gray pilot suit with orange stripes, ear protectors around neck, {STYLE}"
+    },
+    {
+      "id": "C-06",
+      "nome": "Beatriz Lamarca Weiss",
+      "papel": "3º ano · Sinal · Coruja (Âncora)",
+      "local": "Esquadrão Sombra",
+      "grupo": "Esquadrão Sombra",
+      "foto": "",
+      "segredos": "18 anos, São Paulo, Brasil\nFamília: pai alemão refugiado, mãe paulista, avó presa na Cidadela com visto temporário.\nHistória: Brilhante em guerra eletrônica. Joga para: a ARGOS, que segura o visto da avó e a obriga a copiar logs da Torre de Sinal. Já pensa em contar tudo ao Capitão Caio.",
+      "prompt": "Portrait of a young cadet who looks about 19, Brazilian of German-Brazilian mixed features, light brown hair in a messy bun, tired eyes behind glasses, black-violet Signal uniform with white trim, tablet to chest, dim signal room, {STYLE}"
+    },
+    {
+      "id": "C-07",
+      "nome": "Matías Cárcamo Ruiz",
+      "papel": "4º ano · Vanguarda · Sentinela",
+      "local": "Esquadrão Muralha",
+      "grupo": "Esquadrão Muralha",
+      "foto": "",
+      "segredos": "20 anos, Valparaíso, Chile\nFamília: primo de Dani Ruiz (Esquadrão Farol, morta em 2070); mãe viúva; tios no Ninho.\nHistória: Guarda recortes de “A Lista de Cronos”. Joga para: os Irmãos de 2070 (ele, Yumi C-08 e Chidi N-07), que querem provar quem sabia. Troca mensagens com o repórter Rafael Duarte.",
+      "prompt": "Portrait of a young cadet who looks about 21, Chilean of Mapuche-European mixed features, black hair buzzed short, scar on chin, grim stare, slate-gray pilot suit with orange stripes, folded newspaper clippings in pocket, {STYLE}"
+    },
+    {
+      "id": "C-08",
+      "nome": "Yumi Matsuda Prado",
+      "papel": "4º ano · Sinal · Coruja (Âncora)",
+      "local": "Esquadrão Vigília",
+      "grupo": "Esquadrão Vigília",
+      "foto": "",
+      "segredos": "19 anos, Bastos (SP), Brasil\nFamília: irmã de Léo Matsuda (Esquadrão Farol, morto em 2070); pais criadores de aves.\nHistória: Serena. Pergunta a Ilyra o que sobra de quem morre no Fio. Ouve a voz do irmão como estática e não contou a ninguém. Joga para: a Comunhão da Luz, que frequenta em silêncio, e para os Irmãos de 2070.",
+      "prompt": "Portrait of a young cadet who looks about 20, Brazilian of Japanese descent, black bob haircut, quiet haunted gaze, black-violet Signal uniform with white trim, small bird feather pinned to the collar, {STYLE}"
+    },
+    {
+      "id": "C-09",
+      "nome": "Caetano Rangel Barbosa",
+      "papel": "5º ano · Vanguarda · Bastião",
+      "local": "Esquadrão Cinzas",
+      "grupo": "Esquadrão Cinzas",
+      "foto": "",
+      "segredos": "21 anos, Recife, Brasil\nFamília: pais donos de um fornecedor dos Polos Mask; irmã Helena estuda em Atacama.\nHistória: Líder dos Industriais, debocha do Boitatá. Joga para: o dinheiro da família, que vende chassis da Tríade. Sabotou um teste do Boitatá em 2075 e carrega a culpa.",
+      "prompt": "Portrait of a young cadet who looks about 22, Brazilian of Northeastern mixed features, confident half-smile, short wavy hair, slate-gray pilot suit with orange stripes, expensive watch on wrist, shadows under eyes, {STYLE}"
+    },
+    {
+      "id": "C-10",
+      "nome": "Camila Rocha Alencar",
+      "papel": "5º ano · Vanguarda · Lança",
+      "local": "Esquadrão Broca",
+      "grupo": "Esquadrão Broca",
+      "foto": "",
+      "segredos": "20 anos, Curitiba, Brasil\nFamília: pai comandante da Marinha, mãe médica, irmão em Atacama nas Casas de Luz.\nHistória: Disciplinada, atira melhor que todos. Joga para: o Cruzeiro do Sul e Chidi Okafor (N-07), com quem namora em segredo desde 2075.",
+      "prompt": "Portrait of a young cadet who looks about 21, Brazilian of Polish-Brazilian features, blond hair in a tight ponytail, sharp jaw, slate-gray pilot suit with orange stripes, long-rifle sling over shoulder, {STYLE}"
+    },
+    {
+      "id": "K-01",
+      "nome": "Thabo Dlamini",
+      "papel": "1º ano · Forja · Noviço (mecânico)",
+      "local": "Turma Alfa",
+      "grupo": "Turma Alfa",
+      "foto": "",
+      "segredos": "16 anos, Nova Pretória, Karoo\nFamília: pai minerador na Cidade Funda com dívida Khaddu, mãe lavadeira.\nHistória: Fala o Pidgin de Brasília melhor que todos. Entrou na Academia para quitar a dívida do pai. Joga para: o clã Khaddu a que o pai deve; um “Credor” lhe escreve cartas curtas.",
+      "prompt": "Portrait of a young cadet who looks about 18, Black South African, closecropped hair, hands dark with grease, charcoal coverall with welder-yellow trim, a Khaddu bronze token on a cord, workshop, {STYLE}"
+    },
+    {
+      "id": "K-02",
+      "nome": "Lindiwe Nkosi",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Beta",
+      "grupo": "Turma Beta",
+      "foto": "",
+      "segredos": "17 anos, Windhoek, Namíbia\nFamília: mãe sindicalista, pai desaparecido em uma mina.\nHistória: Orgulhosa e direta. Joga para: o Sindicato das Minas, que a considera “a filha da resistência”. Carrega panfletos dobrados no coturno.",
+      "prompt": "Portrait of a young cadet who looks about 18, Black Namibian, braided hair tied back, fierce eyes, slate-gray pilot suit with orange stripes, folded leaflet peeking from boot, {STYLE}"
+    },
+    {
+      "id": "K-03",
+      "nome": "Sipho Ndlovu",
+      "papel": "2º ano · Forja · Ferreiro",
+      "local": "Esquadrão Gume",
+      "grupo": "Esquadrão Gume",
+      "foto": "",
+      "segredos": "17 anos, Bulawayo, Zimbábue\nFamília: avô minerador, pais mortos num desabamento.\nHistória: Engenhoso e sarcástico. Joga para: o Sindicato das Minas: copia planos de produção de Karoo. Anneke (K-04) tem ordens de vigiá-lo, e ele desconfia.",
+      "prompt": "Portrait of a young cadet who looks about 18, Black Zimbabwean, short hair, cheeky half-smile, charcoal coverall with welder-yellow trim, welding goggles on forehead, {STYLE}"
+    },
+    {
+      "id": "K-04",
+      "nome": "Anneke van der Merwe",
+      "papel": "2º ano · Forja · Ferreiro",
+      "local": "Esquadrão Ferrugem",
+      "grupo": "Esquadrão Ferrugem",
+      "foto": "",
+      "segredos": "18 anos, Bloemfontein, Karoo\nFamília: fazendeiros africâneres que venderam a terra a Mask.\nHistória: Fria, metódica. Joga para: a MERIDIANO, a quem relata os colegas de Karoo; vigia Sipho, de quem na verdade gosta como amigo.",
+      "prompt": "Portrait of a young cadet who looks about 19, South African of Afrikaner descent, pale freckled skin, blonde braid, composed face, charcoal coverall with welder-yellow trim, notebook in hand, {STYLE}"
+    },
+    {
+      "id": "K-05",
+      "nome": "Kavita Pillay",
+      "papel": "3º ano · Vanguarda · Bastião",
+      "local": "Esquadrão Maré Negra",
+      "grupo": "Esquadrão Maré Negra",
+      "foto": "",
+      "segredos": "19 anos, Durban, Karoo\nFamília: pais donos de loja, endividados com um clã Khaddu.\nHistória: Paciente e protetora. Joga para: a família. Namora em segredo Takumi Fujiwara (T-05).",
+      "prompt": "Portrait of a young cadet who looks about 20, South African of Indian descent, long dark hair in a low braid, calm eyes, slate-gray pilot suit with orange stripes, shield-arm patch, {STYLE}"
+    },
+    {
+      "id": "K-06",
+      "nome": "Tendai Moyo",
+      "papel": "3º ano · Forja · Ferreiro",
+      "local": "Esquadrão Boitatá",
+      "grupo": "Esquadrão Boitatá",
+      "foto": "",
+      "segredos": "18 anos, Harare, Zimbábue\nFamília: mãe professora, três irmãos mais novos.\nHistória: Obcecado em entender as Sementes. Joga para: a própria curiosidade: furtou um fragmento de núcleo e o esconde sob a cama. Ele esquenta quando Tendai dorme.",
+      "prompt": "Portrait of a young cadet who looks about 19, Black Zimbabwean, round glasses, restless hands, charcoal coverall with welder-yellow trim, tools in pocket, faint warm glow in his hand, {STYLE}"
+    },
+    {
+      "id": "K-07",
+      "nome": "Naledi Sithole",
+      "papel": "4º ano · Vanguarda · Bastião",
+      "local": "Esquadrão Muralha",
+      "grupo": "Esquadrão Muralha",
+      "foto": "",
+      "segredos": "20 anos, Soweto, Karoo\nFamília: pai taxista, mãe enfermeira, duas irmãs.\nHistória: Leal, de poucas palavras. Joga para: o próprio esquadrão e Nino Gogoladze (U-07), com quem namora em segredo.",
+      "prompt": "Portrait of a young cadet who looks about 21, Black South African, shaved head, strong build, level gaze, slate-gray pilot suit with orange stripes, riot-shield stenciled on her sleeve, {STYLE}"
+    },
+    {
+      "id": "K-08",
+      "nome": "Jacobus “Koos” Botha",
+      "papel": "4º ano · Sinal · Coruja (Âncora)",
+      "local": "Esquadrão Órbita",
+      "grupo": "Esquadrão Órbita",
+      "foto": "",
+      "segredos": "19 anos, Windhoek, Namíbia\nFamília: pai mecânico, mãe falecida, irmã Marlize.\nHistória: Falante e simpático. Joga para: um clã Khaddu: herdou uma dívida e repassa o que ouve em reuniões de esquadrão.",
+      "prompt": "Portrait of a young cadet who looks about 20, Namibian of Afrikaner descent, sun-reddened skin, sandy hair, forced smile, black-violet Signal uniform with white trim, headset around neck, {STYLE}"
+    },
+    {
+      "id": "K-09",
+      "nome": "Themba Mabuza",
+      "papel": "5º ano · Vanguarda · Colosso (Piloto)",
+      "local": "Esquadrão Trindade",
+      "grupo": "Esquadrão Trindade",
+      "foto": "",
+      "segredos": "21 anos, Lusaka, Karoo\nFamília: órfão; criado por uma fundação de Elias Mask.\nHistória: O piloto mais forte do ano. Joga para: Mask, seu padrinho: recebeu a instrução de “estar pronto” para uma ordem que ainda não veio.",
+      "prompt": "Portrait of a young cadet who looks about 22, Black Zambian, tall and broad, shaved head, solemn expression, slate-gray pilot suit with orange stripes and a three-seat Colossus insignia, {STYLE}"
+    },
+    {
+      "id": "K-10",
+      "nome": "Liesl Oosthuizen",
+      "papel": "5º ano · Sinal · Coruja",
+      "local": "Esquadrão Sombra",
+      "grupo": "Esquadrão Sombra",
+      "foto": "",
+      "segredos": "20 anos, Cidade do Cabo, Karoo\nFamília: pais separados, pai investidor, mãe cientista.\nHistória: Observadora, escuta mais do que fala. Joga para: a Operação Contrapeso de Mask, que a plantou para caçar Anunnaki disfarçados. Suspeita do Dr. Voss.",
+      "prompt": "Portrait of a young cadet who looks about 21, South African of European descent, short red hair, narrowed alert eyes, black-violet Signal uniform with white trim, pocket recorder, {STYLE}"
+    },
+    {
+      "id": "S-01",
+      "nome": "Yasmin al-Farouk",
+      "papel": "1º ano · Sinal · Noviço (operadora)",
+      "local": "Turma Alfa",
+      "grupo": "Turma Alfa",
+      "foto": "",
+      "segredos": "16 anos, Alexandria, Egito\nFamília: pai diplomata, mãe médica.\nHistória: Aprende gestos Veyrani com Ilyra e traduz para os colegas. Joga para: Ilyra e os Veyrani, os únicos adultos que a tratam como par.",
+      "prompt": "Portrait of a young cadet who looks about 18, Egyptian, dark hair under a loose scarf, bright eyes, black-violet Signal uniform with white trim, hands mid-gesture, {STYLE}"
+    },
+    {
+      "id": "S-02",
+      "nome": "Idir Aït-Mansour",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Beta",
+      "grupo": "Turma Beta",
+      "foto": "",
+      "segredos": "17 anos, Tizi Ouzou, Argélia\nFamília: pastores amazigues, três irmãs.\nHistória: Independente, desconfia dos Sheiks. Joga para: o Movimento das Cidades Verdes, que quer reflorestar o Saara.",
+      "prompt": "Portrait of a young cadet who looks about 18, Amazigh features, curly dark hair, olive skin, amulet on a leather cord, slate-gray pilot suit with orange stripes, windblown, {STYLE}"
+    },
+    {
+      "id": "S-03",
+      "nome": "Nour Haddad",
+      "papel": "2º ano · Vanguarda · Vigília",
+      "local": "Esquadrão Vigília",
+      "grupo": "Esquadrão Vigília",
+      "foto": "",
+      "segredos": "17 anos, Trípoli, Líbia\nFamília: mãe professora de árabe, pai desaparecido no Mediterrâneo.\nHistória: Psiônica. Escuta o que descreve como “luzes lentas”. Joga para: o Olho Quieto, que a procura por carta; ela ainda não respondeu.",
+      "prompt": "Portrait of a young cadet who looks about 18, Libyan, dark wavy hair, wide haunted eyes with a faint reflected glimmer, slate-gray pilot suit with orange stripes, head resting against a neural bed, {STYLE}"
+    },
+    {
+      "id": "S-04",
+      "nome": "Karim Mansour Eldin",
+      "papel": "2º ano · Sinal · Operador de rede",
+      "local": "Esquadrão Sombra",
+      "grupo": "Esquadrão Sombra",
+      "foto": "",
+      "segredos": "18 anos, Cairo, Egito\nFamília: pai oficial da MIRAGEM, mãe falecida.\nHistória: Metódico, duvida do pacto Vorath. Joga para: a MIRAGEM, mas anda copiando relatórios para entregar à Dra. Helena Marques.",
+      "prompt": "Portrait of a young cadet who looks about 19, Egyptian, neat short hair, trimmed beard shadow, uneasy eyes, black-violet Signal uniform with white trim, encrypted data slate in hand, {STYLE}"
+    },
+    {
+      "id": "S-05",
+      "nome": "Tinhinan Wallet Ahmed",
+      "papel": "3º ano · Vanguarda · Voz do Colosso",
+      "local": "Esquadrão Trindade",
+      "grupo": "Esquadrão Trindade",
+      "foto": "",
+      "segredos": "18 anos, Tamanrasset, Argélia\nFamília: clã tuaregue, avó curandeira.\nHistória: Psiônica rara, serve de Voz no Colosso. Ouve algo que se move devagar no céu. Joga para: o Olho Quieto, que lhe traz mensagens como se fossem de casa.",
+      "prompt": "Portrait of a young cadet who looks about 19, Tuareg, indigo veil around neck, dark intense eyes, slate-gray pilot suit with orange stripes, a faint aurora reflected in her pupils, {STYLE}"
+    },
+    {
+      "id": "S-06",
+      "nome": "Hassan El-Sayed Rahman",
+      "papel": "3º ano · Vanguarda · Aríete",
+      "local": "Esquadrão Broca",
+      "grupo": "Esquadrão Broca",
+      "foto": "",
+      "segredos": "19 anos, Cairo, Egito\nFamília: pai professor de história, mãe dona de livraria.\nHistória: Devoto. Joga para: os Herdeiros de Nibiru. Idolatra o Dr. Anselmo Voss, que lhe dá orientação “espiritual”.",
+      "prompt": "Portrait of a young cadet who looks about 20, Egyptian, thick eyebrows, earnest eyes, slate-gray pilot suit with orange stripes, tiny golden planetary-orbit pin, {STYLE}"
+    },
+    {
+      "id": "S-07",
+      "nome": "Salma Ben Youssef",
+      "papel": "4º ano · Vanguarda · Salamandra",
+      "local": "Esquadrão Cinzas",
+      "grupo": "Esquadrão Cinzas",
+      "foto": "",
+      "segredos": "19 anos, Túnis, Tunísia\nFamília: irmão ativista das Cidades Verdes, pais comerciantes.\nHistória: Prática. Joga para: os refugiados do Ninho: contrabandeia remédios para campos próximos.",
+      "prompt": "Portrait of a young cadet who looks about 20, Tunisian, tight dark curls, scorch marks on her sleeve, slate-gray pilot suit with orange stripes, sack of medicine strapped to her hip, {STYLE}"
+    },
+    {
+      "id": "S-08",
+      "nome": "Khalid Al-Sharif",
+      "papel": "4º ano · Vanguarda · Ícaro",
+      "local": "Esquadrão Órbita",
+      "grupo": "Esquadrão Órbita",
+      "foto": "",
+      "segredos": "20 anos, Benghazi, Líbia\nFamília: pai morreu pilotando um Ícaro em 2070; mãe e duas irmãs.\nHistória: Contido. Joga para: a MIRAGEM, que lhe ofereceu uma missão: alcançar a Cidadela Negra. Ainda não respondeu.",
+      "prompt": "Portrait of a young cadet who looks about 21, Libyan, lean, stubbled jaw, hollow stare, slate-gray pilot suit with orange stripes, father's dog tags around neck, {STYLE}"
+    },
+    {
+      "id": "S-09",
+      "nome": "Leila Benali",
+      "papel": "5º ano · Vanguarda · Lince",
+      "local": "Esquadrão Pluma",
+      "grupo": "Esquadrão Pluma",
+      "foto": "",
+      "segredos": "21 anos, Casablanca, Marrocos\nFamília: casa nobre dos Sheiks; irmão serve ao Grão-Sheik em Tamanrasset.\nHistória: Comandante do Pluma. Já viu um Vorath de perto. Joga para: a própria Casa, que a quer casada com um Sheik; ela finge aceitar.",
+      "prompt": "Portrait of a young cadet who looks about 22, Moroccan, long black hair, golden eyes, confident, slate-gray pilot suit with orange stripes, a falcon feather emblem, {STYLE}"
+    },
+    {
+      "id": "S-10",
+      "nome": "Mustafa “Musa” Idris",
+      "papel": "5º ano · Vanguarda · Boitatá",
+      "local": "Esquadrão Boitatá",
+      "grupo": "Esquadrão Boitatá",
+      "foto": "",
+      "segredos": "20 anos, Cartum, Sudão\nFamília: pai enlouqueceu em 2069 ao pilotar uma Égide “viva”; mãe lava roupa.\nHistória: Desconfia de toda Semente. Joga para: si mesmo e para o Boitatá: quer provar que dá para lutar sem elas.",
+      "prompt": "Portrait of a young cadet who looks about 21, Sudanese, short hair, stubble, haunted watchful eyes, slate-gray pilot suit with orange stripes, flameserpent patch, {STYLE}"
+    },
+    {
+      "id": "N-01",
+      "nome": "Jordan Tate Rivers",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Alfa",
+      "grupo": "Turma Alfa",
+      "foto": "",
+      "segredos": "16 anos, Atlanta, EUA\nFamília: mãe enfermeira, pai ex-militar; irmã mais velha morreu no Ninho em 2068.\nHistória: Afável e esforçado. Joga para: a memória da irmã: guarda o diário dela e o lê à noite.",
+      "prompt": "Portrait of a young cadet who looks about 18, African American, short coiled hair, warm open face, slate-gray pilot suit with orange stripes, small notebook in chest pocket, {STYLE}"
+    },
+    {
+      "id": "N-02",
+      "nome": "Émilie Tremblay-Cho",
+      "papel": "1º ano · Forja · Noviço (mecânica)",
+      "local": "Turma Gama",
+      "grupo": "Turma Gama",
+      "foto": "",
+      "segredos": "17 anos, Montreal, Canadá (NEUA)\nFamília: pai quebequense, mãe sul-coreana canadense.\nHistória: Prática e curiosa. Joga para: a BOREAL, que lhe pediu em segredo para vigiar cadetes ligados à VIGIL.",
+      "prompt": "Portrait of a young cadet who looks about 18, Korean-Canadian Quebecois features, black hair in a short bob, grease on cheek, charcoal coverall with welder-yellow trim, wrench in hand, {STYLE}"
+    },
+    {
+      "id": "N-03",
+      "nome": "Caleb Whitaker Reed",
+      "papel": "2º ano · Vanguarda · Lança",
+      "local": "Esquadrão Gume",
+      "grupo": "Esquadrão Gume",
+      "foto": "",
+      "segredos": "17 anos, Dayton, EUA\nFamília: pai chefe de posto da VIGIL.\nHistória: Atirador nato e muito autoconfiante. Joga para: a VIGIL: foi mandado a observar cadetes com Ressonância fora da curva.",
+      "prompt": "Portrait of a young cadet who looks about 18, white American, close-cut light brown hair, smug half-smile, slate-gray pilot suit with orange stripes, VIGIL lapel eye pin, {STYLE}"
+    },
+    {
+      "id": "N-04",
+      "nome": "Amélie Bouchard",
+      "papel": "2º ano · Vanguarda · Corvo",
+      "local": "Esquadrão Órbita",
+      "grupo": "Esquadrão Órbita",
+      "foto": "",
+      "segredos": "18 anos, Cidade de Quebec, Canadá (NEUA)\nFamília: mãe engenheira que ajudou a projetar o Corvo, pai pescador.\nHistória: Calma sob pressão. Joga para: a BOREAL, que a mandou vigiar Caleb (N-03) e a VIGIL.",
+      "prompt": "Portrait of a young cadet who looks about 19, white Quebecois, auburn hair pinned back, steady blue eyes, slate-gray pilot suit with orange stripes, aurora patch on her shoulder, {STYLE}"
+    },
+    {
+      "id": "N-05",
+      "nome": "Tyler Boone Hollis",
+      "papel": "3º ano · Vanguarda · Salamandra",
+      "local": "Esquadrão Muralha",
+      "grupo": "Esquadrão Muralha",
+      "foto": "",
+      "segredos": "19 anos, Tulsa, EUA\nFamília: pai fazendeiro endividado, mãe garçonete.\nHistória: Bom soldado, discursos ruins. Joga para: a Frente Terra Pura. Konrad (E-10) lhe disse que “a Academia precisa de gente do nosso lado”.",
+      "prompt": "Portrait of a young cadet who looks about 20, white American Midwest, buzzed hair, sunburned neck, hard expression, slate-gray pilot suit with orange stripes, small clenched-fist tattoo glimpsed on wrist, {STYLE}"
+    },
+    {
+      "id": "N-06",
+      "nome": "Marisol Ibarra Cruz",
+      "papel": "3º ano · Vanguarda · Vigília",
+      "local": "Esquadrão Vigília",
+      "grupo": "Esquadrão Vigília",
+      "foto": "",
+      "segredos": "18 anos, San Antonio, EUA\nFamília: mãe costureira, pai caminhoneiro, quatro irmãos.\nHistória: Psiônica, sonha com um olho que nunca pisca. Joga para: o Olho Quieto, que a recrutou no último verão.",
+      "prompt": "Portrait of a young cadet who looks about 19, Mexican-American, long black hair with a braid, shadowed tired eyes, slate-gray pilot suit with orange stripes, thin silver pendant of a closed eye, {STYLE}"
+    },
+    {
+      "id": "N-07",
+      "nome": "Chidi Okafor",
+      "papel": "4º ano · Vanguarda · Maré",
+      "local": "Esquadrão Maré Negra",
+      "grupo": "Esquadrão Maré Negra",
+      "foto": "",
+      "segredos": "20 anos, Houston, EUA\nFamília: irmão de Bia Okafor (Esquadrão Farol, morta em 2070); mãe pastora, pai engenheiro naval.\nHistória: Sério e bem-humorado. Joga para: os Irmãos de 2070 e Camila Rocha (C-10), com quem namora em segredo desde 2075.",
+      "prompt": "Portrait of a young cadet who looks about 21, Nigerian-American, short hair, warm tired smile, slate-gray pilot suit with orange stripes, a faded squadron photo tucked in his collar, {STYLE}"
+    },
+    {
+      "id": "N-08",
+      "nome": "Wanda Kowalczyk",
+      "papel": "4º ano · Forja · Ferreiro",
+      "local": "Esquadrão Ferrugem",
+      "grupo": "Esquadrão Ferrugem",
+      "foto": "",
+      "segredos": "19 anos, Detroit, EUA\nFamília: pais operários, avô sindicalista.\nHistória: Líder natural. Joga para: o Sindicato do Chão. Organiza as equipes de manutenção da Academia.",
+      "prompt": "Portrait of a young cadet who looks about 20, Polish-American, short blonde hair, grease-stained forearms, charcoal coverall with welder-yellow trim, union gear-and-fist patch, {STYLE}"
+    },
+    {
+      "id": "N-09",
+      "nome": "Sébastien Lavoie",
+      "papel": "5º ano · Vanguarda · Corvo",
+      "local": "Esquadrão Pluma",
+      "grupo": "Esquadrão Pluma",
+      "foto": "",
+      "segredos": "21 anos, Ottawa, Canadá (NEUA)\nFamília: pai senador federal do Norte, mãe professora.\nHistória: Piloto de transporte e cavalheiro. Joga para: a BOREAL e Evelyn Donovan (N-10) da VIGIL: o romance proibido dos dois é a mais perigosa fofoca dos NEUA.",
+      "prompt": "Portrait of a young cadet who looks about 22, white Canadian, dark swept hair, wry smile, slate-gray pilot suit with orange stripes, aurora patch on the sleeve, {STYLE}"
+    },
+    {
+      "id": "N-10",
+      "nome": "Evelyn Marsh Donovan",
+      "papel": "5º ano · Vanguarda · Lança",
+      "local": "Esquadrão Trindade",
+      "grupo": "Esquadrão Trindade",
+      "foto": "",
+      "segredos": "20 anos, Boston, EUA\nFamília: mãe general da reserva, pai advogado.\nHistória: Ambiciosa e elegante. Joga para: a VIGIL. Nunca contou à VIGIL que namora Sébastien (N-09).",
+      "prompt": "Portrait of a young cadet who looks about 21, white American, dark hair in a tight bun, cool gray eyes, slate-gray pilot suit with orange stripes, longrifle sling, VIGIL pin, {STYLE}"
+    },
+    {
+      "id": "E-01",
+      "nome": "Lukas Brenner",
+      "papel": "1º ano · Prancheta · Noviço (modelista)",
+      "local": "Turma Alfa",
+      "grupo": "Turma Alfa",
+      "foto": "",
+      "segredos": "17 anos, Stuttgart, Alemanha\nFamília: pai engenheiro, mãe contadora.\nHistória: Obediente e precoce. Joga para: a Muralha e, sem saber, a Frente Terra Pura. Konrad (E-10) o toma por protegido.",
+      "prompt": "Portrait of a young cadet who looks about 18, German, light brown hair parted neatly, anxious smile, cream cadet jacket with cyan trim, set square in hand, {STYLE}"
+    },
+    {
+      "id": "E-02",
+      "nome": "Inês Delacroix Pires",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Gama",
+      "grupo": "Turma Gama",
+      "foto": "",
+      "segredos": "16 anos, Lisboa, Portugal\nFamília: mãe diplomata franco-portuguesa, pai professor.\nHistória: Brincalhona, reagrupa a turma nos piores dias. Joga para: a Ponte. Troca bilhetes com Tomás (C-02).",
+      "prompt": "Portrait of a young cadet who looks about 18, Portuguese-French mixed features, wavy chestnut hair, mischievous eyes, slate-gray pilot suit with orange stripes, scribbled note in hand, {STYLE}"
+    },
+    {
+      "id": "E-03",
+      "nome": "Matteo Bellini Ferrero",
+      "papel": "2º ano · Vanguarda · Bastião",
+      "local": "Esquadrão Muralha",
+      "grupo": "Esquadrão Muralha",
+      "foto": "",
+      "segredos": "17 anos, Nápoles, Itália\nFamília: pais donos de pizzaria, avô partigiano.\nHistória: Defensor nato. Joga para: a Ponte: quer reaproximar Europa e Brasil.",
+      "prompt": "Portrait of a young cadet who looks about 18, Italian, dark curly hair, warm brown eyes, slate-gray pilot suit with orange stripes, shield insignia on shoulder, {STYLE}"
+    },
+    {
+      "id": "E-04",
+      "nome": "Ingrid Solberg",
+      "papel": "2º ano · Sinal · Operadora",
+      "local": "Esquadrão Vigília",
+      "grupo": "Esquadrão Vigília",
+      "foto": "",
+      "segredos": "18 anos, Oslo, Noruega\nFamília: pai da ARGOS, mãe falecida.\nHistória: Gelada por fora. Joga para: a ARGOS: coleta dados de Ressonância dos colegas, e detesta isso.",
+      "prompt": "Portrait of a young cadet who looks about 19, Norwegian, pale skin, long straight blonde hair, composed expression, black-violet Signal uniform with white trim, data slate, {STYLE}"
+    },
+    {
+      "id": "E-05",
+      "nome": "Pavel Novák",
+      "papel": "3º ano · Vanguarda · Bastião",
+      "local": "Esquadrão Trindade",
+      "grupo": "Esquadrão Trindade",
+      "foto": "",
+      "segredos": "19 anos, Praga, Tchéquia\nFamília: pai metalúrgico, mãe viúva.\nHistória: Muralha de coração. Joga para: o próprio bolso: coleta fragmentos do Ninho para vender.",
+      "prompt": "Portrait of a young cadet who looks about 20, Czech, stocky, short brown hair, stubble, defensive posture, slate-gray pilot suit with orange stripes, a rough bone shard on a chain, {STYLE}"
+    },
+    {
+      "id": "E-06",
+      "nome": "Elena Papadakis",
+      "papel": "3º ano · Vanguarda · Ícaro",
+      "local": "Esquadrão Órbita",
+      "grupo": "Esquadrão Órbita",
+      "foto": "",
+      "segredos": "18 anos, Atenas, Grécia\nFamília: pai arqueólogo, mãe farmacêutica.\nHistória: Brilhante e ingênua. Joga para: a ciência: auxilia o Dr. Anselmo Voss em pesquisas. Ele a observa de perto por causa da Ressonância dela, e ela não sabe.",
+      "prompt": "Portrait of a young cadet who looks about 19, Greek, olive skin, dark curls pulled back, bright curious eyes, slate-gray pilot suit with orange stripes, notebook full of sketches, {STYLE}"
+    },
+    {
+      "id": "E-07",
+      "nome": "Théo Marchand",
+      "papel": "4º ano · Vanguarda · Bastião",
+      "local": "Esquadrão Gume",
+      "grupo": "Esquadrão Gume",
+      "foto": "",
+      "segredos": "20 anos, Lyon, França\nFamília: pai professor, mãe médica.\nHistória: Protetor. Joga para: a Muralha oficialmente; no fundo, para Chen Yilin (T-07), com quem namora em segredo. A ARGOS pode usar isso.",
+      "prompt": "Portrait of a young cadet who looks about 21, French, tousled brown hair, tender worried eyes, slate-gray pilot suit with orange stripes, scarf tucked into collar, {STYLE}"
+    },
+    {
+      "id": "E-08",
+      "nome": "Selin Yıldız",
+      "papel": "4º ano · Sinal · Coruja",
+      "local": "Esquadrão Sombra",
+      "grupo": "Esquadrão Sombra",
+      "foto": "",
+      "segredos": "19 anos, Berlim, Alemanha\nFamília: pais refugiados turcos, irmão em Estrasburgo.\nHistória: Calma, escreve tudo. Joga para: a Ponte: contrabandeia cartas entre famílias refugiadas e seus parentes no Brasil.",
+      "prompt": "Portrait of a young cadet who looks about 20, Turkish-German, dark hair in a ponytail, steady brown eyes, black-violet Signal uniform with white trim, letter envelopes in pocket, {STYLE}"
+    },
+    {
+      "id": "E-09",
+      "nome": "Mathilde Janssen",
+      "papel": "5º ano · Sinal · Coruja (Âncora)",
+      "local": "Esquadrão Maré Negra",
+      "grupo": "Esquadrão Maré Negra",
+      "foto": "",
+      "segredos": "21 anos, Amsterdã, Países Baixos\nFamília: pais professores.\nHistória: Comandante do Maré Negra. Joga para: a ARGOS (é encarregada de Ingrid, E-04) e para Mei-Ling Tang (T-09), com quem namora em segredo.",
+      "prompt": "Portrait of a young cadet who looks about 22, Dutch, red-blonde hair cropped short, freckles, authoritative gaze, black-violet Signal uniform with white trim, commander's armband, {STYLE}"
+    },
+    {
+      "id": "E-10",
+      "nome": "Konrad Falk",
+      "papel": "5º ano · Prancheta · Modelista",
+      "local": "Esquadrão Ferrugem",
+      "grupo": "Esquadrão Ferrugem",
+      "foto": "",
+      "segredos": "20 anos, Viena, Áustria\nFamília: pai bibliotecário, mãe pianista.\nHistória: Carismático, recruta calouros. Joga para: a Frente Terra Pura, que a ARGOS controla sem que ele saiba.",
+      "prompt": "Portrait of a young cadet who looks about 21, Austrian, slicked blond hair, pleasant face with cold eyes, cream cadet jacket with cyan trim, a pin of a tower inside a laurel ring, {STYLE}"
+    },
+    {
+      "id": "U-01",
+      "nome": "Nikita Sokolov",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Alfa",
+      "grupo": "Turma Alfa",
+      "foto": "",
+      "segredos": "16 anos, Novosibirsk\nFamília: pai sargento, mãe professora.\nHistória: Orgulhoso e disciplinado. Rivaliza com Lorena (C-01). Joga para: a DIRETORIA 13, que o contata periodicamente.",
+      "prompt": "Portrait of a young cadet who looks about 18, Russian, close-cropped fair hair, square jaw, stiff posture, slate-gray pilot suit with orange stripes, red star pin, {STYLE}"
+    },
+    {
+      "id": "U-02",
+      "nome": "Alina Kovalenko",
+      "papel": "1º ano · Sinal · Noviço (operadora)",
+      "local": "Turma Gama",
+      "grupo": "Turma Gama",
+      "foto": "",
+      "segredos": "17 anos, Kiev\nFamília: pai preso desde a anexação, mãe professora.\nHistória: Reservada. Joga para: a resistência ucraniana, que ela mantém informada por mensagens codificadas em tarefas escolares.",
+      "prompt": "Portrait of a young cadet who looks about 18, Ukrainian, long straight lightbrown hair, guarded eyes, black-violet Signal uniform with white trim, sewn embroidery on cuff, {STYLE}"
+    },
+    {
+      "id": "U-03",
+      "nome": "Artyom Belov",
+      "papel": "2º ano · Vanguarda · Sentinela",
+      "local": "Esquadrão Muralha",
+      "grupo": "Esquadrão Muralha",
+      "foto": "",
+      "segredos": "17 anos, Minsk\nFamília: pai soldado de guerra, mãe costureira.\nHistória: Obediente. Pesadelos com a Matriarca. Joga para: o Exército.",
+      "prompt": "Portrait of a young cadet who looks about 18, Belarusian, pale, sandy hair, haunted eyes, slate-gray pilot suit with orange stripes, long-barrel Sentinel insignia, {STYLE}"
+    },
+    {
+      "id": "U-04",
+      "nome": "Zarina Nurlanova",
+      "papel": "2º ano · Vanguarda · Salamandra",
+      "local": "Esquadrão Cinzas",
+      "grupo": "Esquadrão Cinzas",
+      "foto": "",
+      "segredos": "18 anos, Almaty\nFamília: pai professor, mãe médica, família sob vigilância.\nHistória: Furiosa por dentro. Joga para: o movimento de independência cazaque.",
+      "prompt": "Portrait of a young cadet who looks about 19, Kazakh, black hair in a tight braid, high cheekbones, fierce eyes, slate-gray pilot suit with orange stripes, burn scar on forearm, {STYLE}"
+    },
+    {
+      "id": "U-05",
+      "nome": "Yuri Arkadyev",
+      "papel": "3º ano · Sinal · Coruja",
+      "local": "Esquadrão Pluma",
+      "grupo": "Esquadrão Pluma",
+      "foto": "",
+      "segredos": "19 anos, Moscou\nFamília: “pais” que ele considera o mundo.\nHistória: Brilhante e solitário. Ele é um clone: a quarta versão de um piloto morto em Saturno. Joga para: a Diretoria, sem saber. Ouve às vezes a voz de alguém que nunca conheceu.",
+      "prompt": "Portrait of a young cadet who looks about 20, Russian, short dark hair, haunted introspective gaze, black-violet Signal uniform with white trim, tapping rhythm on his wrist, {STYLE}"
+    },
+    {
+      "id": "U-06",
+      "nome": "Katya Lebedeva",
+      "papel": "3º ano · Vanguarda · Boitatá",
+      "local": "Esquadrão Boitatá",
+      "grupo": "Esquadrão Boitatá",
+      "foto": "",
+      "segredos": "18 anos, São Petersburgo\nFamília: mãe bailarina, pai ausente.\nHistória: Ressonância 12: a única forma de pilotar é Boitatá. Joga para: a DIRETORIA 13, que lhe deu a missão de vigiar Yuri (U-05). Está se afeiçoando a ele.",
+      "prompt": "Portrait of a young cadet who looks about 19, Russian, long pale hair in a braid, fierce focus, slate-gray pilot suit with orange stripes, exoskeleton harness, {STYLE}"
+    },
+    {
+      "id": "U-07",
+      "nome": "Nino Gogoladze",
+      "papel": "4º ano · Vanguarda · Sentinela",
+      "local": "Esquadrão Maré Negra",
+      "grupo": "Esquadrão Maré Negra",
+      "foto": "",
+      "segredos": "20 anos, Tbilisi\nFamília: pais professores de música.\nHistória: Irônico. Joga para: a Geórgia livre. Namora em segredo Naledi Sithole (K-07).",
+      "prompt": "Portrait of a young cadet who looks about 21, Georgian, thick dark hair and brows, wry smile, slate-gray pilot suit with orange stripes, a folk music pendant, {STYLE}"
+    },
+    {
+      "id": "U-08",
+      "nome": "Gor Hakobyan",
+      "papel": "4º ano · Vanguarda · Lince",
+      "local": "Esquadrão Sombra",
+      "grupo": "Esquadrão Sombra",
+      "foto": "",
+      "segredos": "19 anos, Erevã\nFamília: pai engenheiro, mãe falecida, avó em Gyumri.\nHistória: Brincalhão. Usa névoa (esporos) para dormir. Diz ter visto uma Égide sem registro no Hangar Zero. Joga para: o próprio vício.",
+      "prompt": "Portrait of a young cadet who looks about 20, Armenian, tousled dark hair, bags under bright eyes, easy crooked smile, slate-gray pilot suit with orange stripes, small glass vial in pocket, {STYLE}"
+    },
+    {
+      "id": "U-09",
+      "nome": "Anastasia “Nastya” Rybakova",
+      "papel": "5º ano · Sinal · Coruja (Âncora)",
+      "local": "Esquadrão Gume",
+      "grupo": "Esquadrão Gume",
+      "foto": "",
+      "segredos": "21 anos, Vladivostok\nFamília: pai almirante, mãe falecida.\nHistória: Comandante do Gume. Joga para: a verdade: suspeita do programa de clones da Diretoria e investiga.",
+      "prompt": "Portrait of a young cadet who looks about 22, Russian, ash-blonde hair in a tight bun, severe expression, black-violet Signal uniform with white trim, commander's armband, {STYLE}"
+    },
+    {
+      "id": "U-10",
+      "nome": "Tomas Kazlauskas",
+      "papel": "5º ano · Vanguarda · Corvo",
+      "local": "Esquadrão Ferrugem",
+      "grupo": "Esquadrão Ferrugem",
+      "foto": "",
+      "segredos": "20 anos, Vilnius\nFamília: pai preso, mãe tradutora.\nHistória: Piloto de transporte generoso. Joga para: a resistência báltica: entrega suprimentos de ajuda disfarçados como carga da Academia.",
+      "prompt": "Portrait of a young cadet who looks about 21, Lithuanian, light brown hair, gentle but wary eyes, slate-gray pilot suit with orange stripes, winged transport mech patch, {STYLE}"
+    },
+    {
+      "id": "T-01",
+      "nome": "Zhao Mingyu",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Beta",
+      "grupo": "Turma Beta",
+      "foto": "",
+      "segredos": "16 anos, Chengdu, China\nFamília: pai funcionário do governo, mãe contadora.\nHistória: Estudioso e tímido. Joga para: a TRÊS LUAS, que testa sua lealdade com tarefas pequenas.",
+      "prompt": "Portrait of a young cadet who looks about 18, Han Chinese, neat black hair, glasses, tense posture, slate-gray pilot suit with orange stripes, {STYLE}"
+    },
+    {
+      "id": "T-02",
+      "nome": "Haruka Mori",
+      "papel": "1º ano · Prancheta · Noviço (modelista)",
+      "local": "Turma Gama",
+      "grupo": "Turma Gama",
+      "foto": "",
+      "segredos": "17 anos, Osaka, Japão\nFamília: neta de um cientista do Projeto Bolor.\nHistória: Curiosa. Joga para: a verdade: guarda os cadernos do avô sobre os esporos e sonhos.",
+      "prompt": "Portrait of a young cadet who looks about 18, Japanese, black bob with bangs, thoughtful eyes, cream cadet jacket with cyan trim, old notebooks under her arm, {STYLE}"
+    },
+    {
+      "id": "T-03",
+      "nome": "Kang Seo-jun",
+      "papel": "2º ano · Vanguarda · Lince",
+      "local": "Esquadrão Pluma",
+      "grupo": "Esquadrão Pluma",
+      "foto": "",
+      "segredos": "17 anos, Busan, Coreia Unida\nFamília: pai pescador, mãe costureira.\nHistória: Rápido. Joga para: a Hangang, a resistência coreana, em tarefas pequenas. Olha para Iara (C-03).",
+      "prompt": "Portrait of a young cadet who looks about 18, Korean, dark hair swept to the side, restless eyes, slate-gray pilot suit with orange stripes, a small blue ribbon on the sleeve, {STYLE}"
+    },
+    {
+      "id": "T-04",
+      "nome": "Liu Xinyi",
+      "papel": "2º ano · Sinal · Operadora",
+      "local": "Esquadrão Órbita",
+      "grupo": "Esquadrão Órbita",
+      "foto": "",
+      "segredos": "18 anos, Xangai, China\nFamília: pai executivo, mãe falecida.\nHistória: Ambiciosa, planeja subir. Joga para: a TRÊS LUAS, que a recruta como informante.",
+      "prompt": "Portrait of a young cadet who looks about 19, Han Chinese, sleek black hair, polished manner, black-violet Signal uniform with white trim, neat data slate, {STYLE}"
+    },
+    {
+      "id": "T-05",
+      "nome": "Takumi Fujiwara",
+      "papel": "3º ano · Vanguarda · Salamandra",
+      "local": "Esquadrão Cinzas",
+      "grupo": "Esquadrão Cinzas",
+      "foto": "",
+      "segredos": "19 anos, Sapporo, Japão\nFamília: pai bombeiro, mãe florista.\nHistória: Ponderado. Joga para: a família e Kavita Pillay (K-05), a quem namora em segredo.",
+      "prompt": "Portrait of a young cadet who looks about 20, Japanese, short black hair, calm kind eyes, slate-gray pilot suit with orange stripes, burn-resistant gloves, {STYLE}"
+    },
+    {
+      "id": "T-06",
+      "nome": "Park Ha-eun",
+      "papel": "3º ano · Vanguarda · Lança",
+      "local": "Esquadrão Broca",
+      "grupo": "Esquadrão Broca",
+      "foto": "",
+      "segredos": "18 anos, Seul, Coreia Unida\nFamília: pai preso por dissidência, mãe tradutora.\nHistória: Disciplinada. Joga para: a Hangang: transmite mensagens aos exilados.",
+      "prompt": "Portrait of a young cadet who looks about 19, Korean, long black hair, calm hardened gaze, slate-gray pilot suit with orange stripes, long-lance rifle sling, {STYLE}"
+    },
+    {
+      "id": "T-07",
+      "nome": "Chen Yilin",
+      "papel": "4º ano · Vanguarda · Lança",
+      "local": "Esquadrão Gume",
+      "grupo": "Esquadrão Gume",
+      "foto": "",
+      "segredos": "20 anos, Hangzhou, China\nFamília: pai ex-diplomata, mãe professora.\nHistória: Contido e elegante. Joga para: a TRÊS LUAS e Théo Marchand (E-07), com quem namora em segredo.",
+      "prompt": "Portrait of a young cadet who looks about 21, Han Chinese, medium black hair, gentle sharp eyes, slate-gray pilot suit with orange stripes, jade pendant, {STYLE}"
+    },
+    {
+      "id": "T-08",
+      "nome": "Sato Ren",
+      "papel": "4º ano · Sinal · Âncora do Colosso",
+      "local": "Esquadrão Trindade",
+      "grupo": "Esquadrão Trindade",
+      "foto": "",
+      "segredos": "19 anos, Yokohama, Japão\nFamília: pais pescadores, irmã mais nova.\nHistória: Calmo, ouve Tinhinan (S-05) falar de luzes e começa a se preocupar. Joga para: o Colosso e o esquadrão.",
+      "prompt": "Portrait of a young cadet who looks about 20, Japanese, short black hair, composed face, black-violet Signal uniform with white trim, three-seat Colossus insignia, {STYLE}"
+    },
+    {
+      "id": "T-09",
+      "nome": "Tang Mei-Ling",
+      "papel": "5º ano · Vanguarda · Vigília",
+      "local": "Esquadrão Vigília",
+      "grupo": "Esquadrão Vigília",
+      "foto": "",
+      "segredos": "21 anos, Cantão, China\nFamília: pais donos de restaurante.\nHistória: Líder serena. Joga para: a TRÊS LUAS e Mathilde Janssen (E-09), com quem namora em segredo.",
+      "prompt": "Portrait of a young cadet who looks about 22, Han Chinese, black hair in a high ponytail, calm eyes, slate-gray pilot suit with orange stripes, Vigil neural-bed patch, {STYLE}"
+    },
+    {
+      "id": "T-10",
+      "nome": "Kim Do-yoon",
+      "papel": "5º ano · Sinal · Operador",
+      "local": "Esquadrão Boitatá",
+      "grupo": "Esquadrão Boitatá",
+      "foto": "",
+      "segredos": "20 anos, Incheon, Coreia Unida\nFamília: pai capitão de navio, mãe falecida.\nHistória: Calado. Joga para: a TRÊS LUAS, mas lê as mensagens de Ha-eun (T-06) e finge não ver.",
+      "prompt": "Portrait of a young cadet who looks about 21, Korean, short hair, conflicted expression, black-violet Signal uniform with white trim, earpiece, {STYLE}"
+    },
+    {
+      "id": "L-01",
+      "nome": "Rohan Mehta",
+      "papel": "1º ano · Forja · Noviço (mecânico)",
+      "local": "Turma Beta",
+      "grupo": "Turma Beta",
+      "foto": "",
+      "segredos": "16 anos, Mumbai, Índia\nFamília: pai mecânico, mãe costureira, quatro irmãos.\nHistória: Ágil de mãos. Joga para: a Liga e a oficina da família, que ainda mantém.",
+      "prompt": "Portrait of a young cadet who looks about 18, Indian, dark curly hair, bright grin, charcoal coverall with welder-yellow trim, screwdriver behind ear, {STYLE}"
+    },
+    {
+      "id": "L-02",
+      "nome": "Nguyễn Thị Lan",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Gama",
+      "grupo": "Turma Gama",
+      "foto": "",
+      "segredos": "17 anos, Da Nang, Vietnã\nFamília: pai pescador, mãe professora.\nHistória: Determinada. Joga para: a Liga.",
+      "prompt": "Portrait of a young cadet who looks about 18, Vietnamese, long straight hair, firm eyes, slate-gray pilot suit with orange stripes, {STYLE}"
+    },
+    {
+      "id": "L-03",
+      "nome": "Putri Wulandari",
+      "papel": "2º ano · Vanguarda · Maré",
+      "local": "Esquadrão Maré Negra",
+      "grupo": "Esquadrão Maré Negra",
+      "foto": "",
+      "segredos": "17 anos, Surabaia, Indonésia\nFamília: pais pescadores, irmão mais velho marinheiro.\nHistória: Corajosa. Joga para: a Liga e o mar.",
+      "prompt": "Portrait of a young cadet who looks about 18, Indonesian, dark hair in a braid, tan skin, bright eyes, slate-gray pilot suit with orange stripes, finlike patch on the shoulder, {STYLE}"
+    },
+    {
+      "id": "L-04",
+      "nome": "Trần Quốc Bảo",
+      "papel": "2º ano · Vanguarda · Coruja",
+      "local": "Esquadrão Sombra",
+      "grupo": "Esquadrão Sombra",
+      "foto": "",
+      "segredos": "18 anos, Hanói, Vietnã\nFamília: pai oficial da NAGA, mãe tradutora.\nHistória: Inteligente. Joga para: a NAGA, que o usa como espião de baixo escalão.",
+      "prompt": "Portrait of a young cadet who looks about 19, Vietnamese, short black hair, quick smile hiding calculation, slate-gray pilot suit with orange stripes, headset, {STYLE}"
+    },
+    {
+      "id": "L-05",
+      "nome": "Arjun Venkataraman",
+      "papel": "3º ano · Vanguarda · Lince",
+      "local": "Esquadrão Pluma",
+      "grupo": "Esquadrão Pluma",
+      "foto": "",
+      "segredos": "19 anos, Chennai, Índia\nFamília: pai professor, mãe médica.\nHistória: Veloz e gentil. Joga para: a Liga e Marina Quintana (C-05), com quem namora em segredo.",
+      "prompt": "Portrait of a young cadet who looks about 20, Indian (Tamil), dark curly hair, gentle eyes, slate-gray pilot suit with orange stripes, a small marigold in pocket, {STYLE}"
+    },
+    {
+      "id": "L-06",
+      "nome": "Sana Qureshi",
+      "papel": "3º ano · Forja · Ferreiro",
+      "local": "Esquadrão Ferrugem",
+      "grupo": "Esquadrão Ferrugem",
+      "foto": "",
+      "segredos": "18 anos, Carachi, Paquistão\nFamília: pai taxista, mãe professora.\nHistória: Mecânica excelente. Joga para: a Comunhão da Luz: acha que os Veyrani são guias.",
+      "prompt": "Portrait of a young cadet who looks about 19, Pakistani, dark hair under a loose scarf, bright earnest eyes, charcoal coverall with welder-yellow trim, a small pale-blue stone pendant, {STYLE}"
+    },
+    {
+      "id": "L-07",
+      "nome": "Rizal Santos Villanueva",
+      "papel": "4º ano · Vanguarda · Vigília",
+      "local": "Esquadrão Vigília",
+      "grupo": "Esquadrão Vigília",
+      "foto": "",
+      "segredos": "20 anos, Manila, Filipinas\nFamília: pai desaparecido no mar, mãe lavadeira, quatro irmãos.\nHistória: Gentil por fora. Joga para: o Coro da Fome. Acredita que o fim é uma libertação e sussurra para os outros pilotos.",
+      "prompt": "Portrait of a young cadet who looks about 21, Filipino, soft features, dark hair swept to the side, tired kind smile with empty eyes, slate-gray pilot suit with orange stripes, a ring-of-circles scar on his palm, {STYLE}"
+    },
+    {
+      "id": "L-08",
+      "nome": "Pimchanok “Nok” Srisai",
+      "papel": "4º ano · Vanguarda · Aríete",
+      "local": "Esquadrão Broca",
+      "grupo": "Esquadrão Broca",
+      "foto": "",
+      "segredos": "19 anos, Bangkok, Tailândia\nFamília: mãe cozinheira de rua, pai marinheiro.\nHistória: Brincalhona, destrói qualquer carapaça. Joga para: a mãe e a Liga.",
+      "prompt": "Portrait of a young cadet who looks about 20, Thai, short bob, bright cheerful face, slate-gray pilot suit with orange stripes, drill-lance patch, {STYLE}"
+    },
+    {
+      "id": "L-09",
+      "nome": "Farhan Chowdhury",
+      "papel": "5º ano · Forja · Ferreiro",
+      "local": "Esquadrão Muralha",
+      "grupo": "Esquadrão Muralha",
+      "foto": "",
+      "segredos": "21 anos, Daca, Bangladesh\nFamília: pai engenheiro civil, mãe médica.\nHistória: Líder técnico do Muralha. Joga para: a Liga e os projetos de defesa civil.",
+      "prompt": "Portrait of a young cadet who looks about 22, Bangladeshi, short black hair, thoughtful eyes, charcoal coverall with welder-yellow trim, blueprint tube across his back, {STYLE}"
+    },
+    {
+      "id": "L-10",
+      "nome": "Isuri Perera",
+      "papel": "5º ano · Forja · Ferreiro",
+      "local": "Esquadrão Cinzas",
+      "grupo": "Esquadrão Cinzas",
+      "foto": "",
+      "segredos": "20 anos, Colombo, Sri Lanka\nFamília: pai professor, mãe contadora, irmão mais novo.\nHistória: Paciente, remenda tudo. Joga para: a Liga.",
+      "prompt": "Portrait of a young cadet who looks about 21, Sri Lankan, long dark hair braided, warm tired smile, charcoal coverall with welder-yellow trim, soot on cheeks, {STYLE}"
+    },
+    {
+      "id": "P-01",
+      "nome": "Aroha Parata",
+      "papel": "1º ano · Sinal · Noviço (operadora)",
+      "local": "Turma Beta",
+      "grupo": "Turma Beta",
+      "foto": "",
+      "segredos": "17 anos, Auckland, Nova Zelândia\nFamília: mãe maori e enfermeira, pai pescador, avó tecelã.\nHistória: Observadora. Joga para: a CORAL, que lhe pediu relatórios de rotina.",
+      "prompt": "Portrait of a young cadet who looks about 18, Maori, wavy dark hair, warm brown eyes, black-violet Signal uniform with white trim, greenstone pendant, {STYLE}"
+    },
+    {
+      "id": "P-02",
+      "nome": "Tevita Fifita",
+      "papel": "1º ano · Vanguarda · Noviço",
+      "local": "Turma Gama",
+      "grupo": "Turma Gama",
+      "foto": "",
+      "segredos": "16 anos, Nuku’alofa, Tonga\nFamília: pais pescadores, sete irmãos.\nHistória: Forte e gentil. Joga para: a família e o mar.",
+      "prompt": "Portrait of a young cadet who looks about 18, Tongan, strong build, short black curly hair, gentle eyes, slate-gray pilot suit with orange stripes, {STYLE}"
+    },
+    {
+      "id": "P-03",
+      "nome": "Jedda Collins",
+      "papel": "2º ano · Vanguarda · Maré",
+      "local": "Esquadrão Maré Negra",
+      "grupo": "Esquadrão Maré Negra",
+      "foto": "",
+      "segredos": "17 anos, Alice Springs, Austrália\nFamília: aborígene; família evacuada no Êxodo Austral; prima Kirra (P-10).\nHistória: Obstinada. Joga para: os Exilados Australianos: quer voltar a casa.",
+      "prompt": "Portrait of a young cadet who looks about 18, Aboriginal Australian, dark curly hair, bright steady eyes, slate-gray pilot suit with orange stripes, fin-like patch on the shoulder, {STYLE}"
+    },
+    {
+      "id": "P-04",
+      "nome": "Sefa Ravuvu",
+      "papel": "2º ano · Vanguarda · Aríete",
+      "local": "Esquadrão Broca",
+      "grupo": "Esquadrão Broca",
+      "foto": "",
+      "segredos": "18 anos, Suva, Fiji\nFamília: pai professor, mãe enfermeira, duas irmãs.\nHistória: Sorridente, derruba qualquer parede. Joga para: a CORAL e o time.",
+      "prompt": "Portrait of a young cadet who looks about 19, Fijian, broad warm smile, short curly hair, slate-gray pilot suit with orange stripes, drill-lance patch, {STYLE}"
+    },
+    {
+      "id": "P-05",
+      "nome": "Ben Hargreaves",
+      "papel": "3º ano · Vanguarda · Lince",
+      "local": "Esquadrão Cinzas",
+      "grupo": "Esquadrão Cinzas",
+      "foto": "",
+      "segredos": "19 anos, Perth, Austrália\nFamília: pai desaparecido na queda de 2060, mãe sobrevivente.\nHistória: Veloz e irritadiço. Joga para: os Exilados Australianos.",
+      "prompt": "Portrait of a young cadet who looks about 20, Australian of European descent, sun-streaked hair, hard grief behind a grin, slate-gray pilot suit with orange stripes, {STYLE}"
+    },
+    {
+      "id": "P-06",
+      "nome": "Hana Tamihana",
+      "papel": "3º ano · Prancheta · Sentinela (calculista)",
+      "local": "Esquadrão Ferrugem",
+      "grupo": "Esquadrão Ferrugem",
+      "foto": "",
+      "segredos": "18 anos, Wellington, Nova Zelândia\nFamília: mãe funcionária da governadora, pai carpinteiro.\nHistória: Calcula trajetórias de cabeça. Joga para: a CORAL.",
+      "prompt": "Portrait of a young cadet who looks about 19, Maori, long dark hair, intense thinking eyes, cream cadet jacket with cyan trim, drafting pencil behind ear, {STYLE}"
+    },
+    {
+      "id": "P-07",
+      "nome": "Mere Moana",
+      "papel": "4º ano · Vanguarda · Lince",
+      "local": "Esquadrão Pluma",
+      "grupo": "Esquadrão Pluma",
+      "foto": "",
+      "segredos": "20 anos, Wellington, Nova Zelândia\nFamília: sobrinha da governadora Rangi Moana; o primo Tane desapareceu em 2070.\nHistória: Procura Tane. Joga para: a família: está atrás dos Filhos do Magma para achá-lo.",
+      "prompt": "Portrait of a young cadet who looks about 21, Maori, long dark hair in a braid, determined gaze, slate-gray pilot suit with orange stripes, family greenstone pendant, {STYLE}"
+    },
+    {
+      "id": "P-08",
+      "nome": "Lachlan Doyle",
+      "papel": "4º ano · Vanguarda · Boitatá",
+      "local": "Esquadrão Boitatá",
+      "grupo": "Esquadrão Boitatá",
+      "foto": "",
+      "segredos": "19 anos, Sydney, Austrália\nFamília: pai morreu no Êxodo, mãe em campo de refugiados.\nHistória: Calado e magoado. Joga para: os Filhos do Magma: acredita que os kaijus devem ser ouvidos, não mortos.",
+      "prompt": "Portrait of a young cadet who looks about 20, Australian of European descent, tousled sandy hair, quiet burning eyes, slate-gray pilot suit with orange stripes, a tiny spiral-flame charm, {STYLE}"
+    },
+    {
+      "id": "P-09",
+      "nome": "Talia Fonoti",
+      "papel": "5º ano · Vanguarda · Ícaro",
+      "local": "Esquadrão Órbita",
+      "grupo": "Esquadrão Órbita",
+      "foto": "",
+      "segredos": "21 anos, Apia, Samoa\nFamília: pais pescadores, irmão morto em Saturno.\nHistória: Comandante do Órbita, a única que quer voltar ao espaço. Joga para: o irmão: quer terminar o que ele começou.",
+      "prompt": "Portrait of a young cadet who looks about 22, Samoan, strong build, long black hair tied back, resolute gaze, slate-gray pilot suit with orange stripes, a small plumeria tattoo on the neck, {STYLE}"
+    },
+    {
+      "id": "P-10",
+      "nome": "Kirra Wilson",
+      "papel": "5º ano · Sinal · Coruja (Âncora)",
+      "local": "Esquadrão Broca",
+      "grupo": "Esquadrão Broca",
+      "foto": "",
+      "segredos": "21 anos, Alice Springs, Austrália\nFamília: aborígene, prima de Jedda (P-03), pais mortos em 2060.\nHistória: Mentora de Jedda. Linha-dura. Joga para: os Exilados Australianos, que querem guerra total no Ninho.",
+      "prompt": "Portrait of a young cadet who looks about 22, Aboriginal Australian, short black hair, scar through one eyebrow, hard sorrowful gaze, black-violet Signal uniform with white trim, commander's armband, {STYLE}"
+    }
+  ],
+  "relacoes": [
+    {
+      "de": "C-05",
+      "tipo": "namora em segredo",
+      "para": "L-05"
+    },
+    {
+      "de": "C-10",
+      "tipo": "namora em segredo",
+      "para": "N-07"
+    },
+    {
+      "de": "K-05",
+      "tipo": "namora em segredo",
+      "para": "T-05"
+    },
+    {
+      "de": "K-07",
+      "tipo": "namora em segredo",
+      "para": "U-07"
+    },
+    {
+      "de": "N-09",
+      "tipo": "namora em segredo",
+      "para": "N-10"
+    },
+    {
+      "de": "E-07",
+      "tipo": "namora em segredo",
+      "para": "T-07"
+    },
+    {
+      "de": "E-09",
+      "tipo": "namora em segredo",
+      "para": "T-09"
+    },
+    {
+      "de": "C-01",
+      "tipo": "rivaliza com",
+      "para": "U-01"
+    }
+  ]
+}

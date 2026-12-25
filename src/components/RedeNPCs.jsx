@@ -21,8 +21,11 @@ export default function RedeNPCs({ mesaId, npcs, relacoes, fichas, fazer }) {
   const [form, setForm] = React.useState(null);
   const [lig, setLig] = React.useState({ tipo: "", para: "" });
 
+  const [grupo, setGrupo] = React.useState("");
+  const grupos = [...new Set(npcs.map((n) => n.grupo).filter(Boolean))];
+
   const elenco = [
-    ...npcs,
+    ...npcs.filter((n) => !grupo || n.grupo === grupo),
     ...fichas.map((f) => ({
       id: f.id,
       nome: f.nome,
@@ -65,6 +68,27 @@ export default function RedeNPCs({ mesaId, npcs, relacoes, fichas, fazer }) {
         Novo NPC
       </Button>
 
+      {grupos.length > 0 && (
+        <TextField
+          select
+          label="Mostrar grupo"
+          value={grupo}
+          onChange={(e) => {
+            setGrupo(e.target.value);
+            setFoco("");
+          }}
+          SelectProps={{ displayEmpty: true }}
+          InputLabelProps={{ shrink: true }}
+        >
+          <MenuItem value="">Todos</MenuItem>
+          {grupos.map((g) => (
+            <MenuItem key={g} value={g}>
+              {g}
+            </MenuItem>
+          ))}
+        </TextField>
+      )}
+
       <Box
         sx={{
           display: "grid",
@@ -75,7 +99,11 @@ export default function RedeNPCs({ mesaId, npcs, relacoes, fichas, fazer }) {
         <Paper sx={{ overflow: "auto" }}>
           <svg
             viewBox={`0 0 ${lado} ${lado}`}
-            style={{ width: "100%", minWidth: 480, maxHeight: "75vh" }}
+            style={{
+              width: "100%",
+              minWidth: elenco.length > 30 ? 1600 : 480,
+              maxHeight: elenco.length > 30 ? "none" : "75vh",
+            }}
           >
             {relacoes.map((r) => {
               const a = pos[r.de],

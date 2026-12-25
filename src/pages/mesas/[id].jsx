@@ -1,6 +1,7 @@
 import * as React from "react";
 import MapaMundi from "../../components/MapaMundi";
 import RedeNPCs from "../../components/RedeNPCs";
+import BibliotecaNPCs from "../../components/BibliotecaNPCs";
 import { useRouter } from "next/router";
 import { onAuthStateChanged } from "firebase/auth";
 import {
@@ -206,13 +207,21 @@ export default function PainelMestre() {
           </>
         )}
         {aba === 1 && (
-          <RedeNPCs
-            mesaId={id}
-            npcs={npcs}
-            relacoes={relacoes}
-            fichas={fichas}
-            fazer={fazer}
-          />
+          <>
+            <BibliotecaNPCs
+              mesaId={id}
+              npcs={npcs}
+              relacoes={relacoes}
+              fazer={fazer}
+            />
+            <RedeNPCs
+              mesaId={id}
+              npcs={npcs}
+              relacoes={relacoes}
+              fichas={fichas}
+              fazer={fazer}
+            />
+          </>
         )}
 
         {aba === 2 && <MapaMundi mesaId={id} />}
