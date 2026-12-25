@@ -1,16 +1,31 @@
 import * as React from "react";
+import MapaMundi from "../../components/MapaMundi";
 import { useRouter } from "next/router";
 import { onAuthStateChanged } from "firebase/auth";
 import {
-  Alert, Box, Button, Chip, CircularProgress, MenuItem, Paper, Stack,
-  Tab, Tabs, TextField, Typography,
+  Alert,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  MenuItem,
+  Paper,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Typography,
 } from "@mui/material";
 import { auth } from "../../../firebase-config";
 import Admin from "../../components/admin";
 import * as api from "../../services/mestre";
 
 const npcVazio = { nome: "", papel: "", local: "", segredos: "" };
-const grade = { display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } };
+const grade = {
+  display: "grid",
+  gap: 2,
+  gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+};
 
 export default function PainelMestre() {
   const router = useRouter();
@@ -26,7 +41,10 @@ export default function PainelMestre() {
   const carregar = React.useCallback(async () => {
     const d = await api.carregarPainel(id);
     const local = JSON.parse(localStorage.getItem("user") || "{}");
-    if (d.mesa.mestreId !== auth.currentUser.uid && local.tipoDeUsuario !== "A") {
+    if (
+      d.mesa.mestreId !== auth.currentUser.uid &&
+      local.tipoDeUsuario !== "A"
+    ) {
       router.replace("/personagens");
       return;
     }
@@ -59,14 +77,20 @@ export default function PainelMestre() {
   };
 
   if (!dados) {
-    return <Admin>{erro ? <Alert severity="error">{erro}</Alert> : <CircularProgress />}</Admin>;
+    return (
+      <Admin>
+        {erro ? <Alert severity="error">{erro}</Alert> : <CircularProgress />}
+      </Admin>
+    );
   }
 
   const { mesa, fichas, usuarios, npcs, relacoes } = dados;
   const jogadores = usuarios.filter(
     (u) => u.fbId !== mesa.mestreId && mesa.participantesIds?.includes(u.fbId),
   );
-  const disponiveis = usuarios.filter((u) => !mesa.participantesIds?.includes(u.fbId));
+  const disponiveis = usuarios.filter(
+    (u) => !mesa.participantesIds?.includes(u.fbId),
+  );
 
   // NPCs e personagens podem ser ligados entre si.
   const elenco = [
@@ -74,56 +98,105 @@ export default function PainelMestre() {
     ...fichas.map((f) => ({ id: f.id, nome: `${f.nome} (jogador)` })),
   ];
   const nomeDe = (x) => elenco.find((p) => p.id === x)?.nome || "Removido";
-  const visiveis = relacoes.filter((r) => !foco || r.de === foco || r.para === foco);
+  const visiveis = relacoes.filter(
+    (r) => !foco || r.de === foco || r.para === foco,
+  );
 
   const campo = (obj, set, chave, label, extra) => (
     <TextField
-      label={label} value={obj[chave] || ""} fullWidth {...extra}
+      label={label}
+      value={obj[chave] || ""}
+      fullWidth
+      {...extra}
       onChange={(e) => set({ ...obj, [chave]: e.target.value })}
     />
   );
-  const opcoes = elenco.map((p) => <MenuItem key={p.id} value={p.id}>{p.nome}</MenuItem>);
+  const opcoes = elenco.map((p) => (
+    <MenuItem key={p.id} value={p.id}>
+      {p.nome}
+    </MenuItem>
+  ));
 
   return (
     <Admin>
       <Stack spacing={3}>
         <Box>
-          <Typography variant="h4" fontWeight={800}>{mesa.nome}</Typography>
+          <Typography variant="h4" fontWeight={800}>
+            {mesa.nome}
+          </Typography>
           <Typography color="text.secondary">Área do mestre</Typography>
         </Box>
         {erro && <Alert severity="error">{erro}</Alert>}
         <Tabs value={aba} onChange={(_, v) => setAba(v)} variant="scrollable">
           <Tab label="Jogadores" />
           <Tab label="NPCs" />
-          <Tab label="Ligações" />
+          <Tab label="Ligações" />~
+          <Tab label="Mapa" />
         </Tabs>
 
         {aba === 0 && (
           <>
             <Stack direction="row" spacing={1}>
-              <TextField select fullWidth label="Adicionar jogador" value={novoJogador}
-                onChange={(e) => setNovoJogador(e.target.value)}>
-                {disponiveis.map((u) => <MenuItem key={u.id} value={u.fbId}>{u.nome}</MenuItem>)}
+              <TextField
+                select
+                fullWidth
+                label="Adicionar jogador"
+                value={novoJogador}
+                onChange={(e) => setNovoJogador(e.target.value)}
+              >
+                {disponiveis.map((u) => (
+                  <MenuItem key={u.id} value={u.fbId}>
+                    {u.nome}
+                  </MenuItem>
+                ))}
               </TextField>
-              <Button variant="contained" disabled={!novoJogador}
-                onClick={() => fazer(() => api.alterarJogador(id, novoJogador, true)).then((ok) => ok && setNovoJogador(""))}>
+              <Button
+                variant="contained"
+                disabled={!novoJogador}
+                onClick={() =>
+                  fazer(() => api.alterarJogador(id, novoJogador, true)).then(
+                    (ok) => ok && setNovoJogador(""),
+                  )
+                }
+              >
                 Adicionar
               </Button>
             </Stack>
-            {!jogadores.length && <Typography>Adicione o primeiro jogador acima.</Typography>}
+            {!jogadores.length && (
+              <Typography>Adicione o primeiro jogador acima.</Typography>
+            )}
             <Box sx={grade}>
               {jogadores.map((u) => (
                 <Paper key={u.id} sx={{ p: 2 }}>
                   <Typography fontWeight={700}>{u.nome}</Typography>
-                  <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1} sx={{ my: 1.5 }}>
-                    {fichas.filter((f) => f.usuarioId === u.fbId).map((f) => (
-                      <Chip key={f.id} label={`Abrir ficha: ${f.nome}`}
-                        onClick={() => router.push(`/personagens/${f.id}`)} />
-                    ))}
-                    {!fichas.some((f) => f.usuarioId === u.fbId) && <Chip label="Sem ficha" variant="outlined" />}
+                  <Stack
+                    direction="row"
+                    flexWrap="wrap"
+                    useFlexGap
+                    spacing={1}
+                    sx={{ my: 1.5 }}
+                  >
+                    {fichas
+                      .filter((f) => f.usuarioId === u.fbId)
+                      .map((f) => (
+                        <Chip
+                          key={f.id}
+                          label={`Abrir ficha: ${f.nome}`}
+                          onClick={() => router.push(`/personagens/${f.id}`)}
+                        />
+                      ))}
+                    {!fichas.some((f) => f.usuarioId === u.fbId) && (
+                      <Chip label="Sem ficha" variant="outlined" />
+                    )}
                   </Stack>
-                  <Button color="error" size="small"
-                    onClick={() => window.confirm(`Remover ${u.nome} da mesa?`) && fazer(() => api.alterarJogador(id, u.fbId, false))}>
+                  <Button
+                    color="error"
+                    size="small"
+                    onClick={() =>
+                      window.confirm(`Remover ${u.nome} da mesa?`) &&
+                      fazer(() => api.alterarJogador(id, u.fbId, false))
+                    }
+                  >
                     Remover da mesa
                   </Button>
                 </Paper>
@@ -134,18 +207,29 @@ export default function PainelMestre() {
 
         {aba === 1 && (
           <>
-            <Paper component="form" sx={{ p: 2 }} onSubmit={async (e) => {
-              e.preventDefault();
-              if (await fazer(() => api.salvarNpc(id, npc))) setNpc(npcVazio);
-            }}>
+            <Paper
+              component="form"
+              sx={{ p: 2 }}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (await fazer(() => api.salvarNpc(id, npc))) setNpc(npcVazio);
+              }}
+            >
               <Stack spacing={2}>
                 {campo(npc, setNpc, "nome", "Nome", { required: true })}
                 {campo(npc, setNpc, "papel", "Papel na história")}
                 {campo(npc, setNpc, "local", "Onde encontrar")}
-                {campo(npc, setNpc, "segredos", "Segredos e anotações", { multiline: true, minRows: 3 })}
+                {campo(npc, setNpc, "segredos", "Segredos e anotações", {
+                  multiline: true,
+                  minRows: 3,
+                })}
                 <Stack direction="row" spacing={1}>
-                  <Button type="submit" variant="contained">{npc.id ? "Salvar NPC" : "Cadastrar NPC"}</Button>
-                  {npc.id && <Button onClick={() => setNpc(npcVazio)}>Cancelar</Button>}
+                  <Button type="submit" variant="contained">
+                    {npc.id ? "Salvar NPC" : "Cadastrar NPC"}
+                  </Button>
+                  {npc.id && (
+                    <Button onClick={() => setNpc(npcVazio)}>Cancelar</Button>
+                  )}
                 </Stack>
               </Stack>
             </Paper>
@@ -153,12 +237,35 @@ export default function PainelMestre() {
               {npcs.map((n) => (
                 <Paper key={n.id} sx={{ p: 2 }}>
                   <Typography fontWeight={700}>{n.nome}</Typography>
-                  <Typography color="text.secondary">{[n.papel, n.local].filter(Boolean).join(", ")}</Typography>
-                  <Typography sx={{ whiteSpace: "pre-wrap", my: 1 }}>{n.segredos}</Typography>
-                  <Button size="small" onClick={() => setNpc({ ...npcVazio, ...n })}>Editar</Button>
-                  <Button size="small" onClick={() => { setFoco(n.id); setAba(2); }}>Ver ligações</Button>
-                  <Button size="small" color="error"
-                    onClick={() => window.confirm(`Excluir ${n.nome} e suas ligações?`) && fazer(() => api.excluirNpc(id, n.id, relacoes))}>
+                  <Typography color="text.secondary">
+                    {[n.papel, n.local].filter(Boolean).join(", ")}
+                  </Typography>
+                  <Typography sx={{ whiteSpace: "pre-wrap", my: 1 }}>
+                    {n.segredos}
+                  </Typography>
+                  <Button
+                    size="small"
+                    onClick={() => setNpc({ ...npcVazio, ...n })}
+                  >
+                    Editar
+                  </Button>
+                  <Button
+                    size="small"
+                    onClick={() => {
+                      setFoco(n.id);
+                      setAba(2);
+                    }}
+                  >
+                    Ver ligações
+                  </Button>
+                  <Button
+                    size="small"
+                    color="error"
+                    onClick={() =>
+                      window.confirm(`Excluir ${n.nome} e suas ligações?`) &&
+                      fazer(() => api.excluirNpc(id, n.id, relacoes))
+                    }
+                  >
                     Excluir
                   </Button>
                 </Paper>
@@ -169,36 +276,78 @@ export default function PainelMestre() {
 
         {aba === 2 && (
           <>
-            <Paper component="form" sx={{ p: 2 }} onSubmit={async (e) => {
-              e.preventDefault();
-              if (await fazer(() => api.criarRelacao(id, rel))) setRel({ de: "", tipo: "", para: "" });
-            }}>
+            <Paper
+              component="form"
+              sx={{ p: 2 }}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (await fazer(() => api.criarRelacao(id, rel)))
+                  setRel({ de: "", tipo: "", para: "" });
+              }}
+            >
               <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
-                {campo(rel, setRel, "de", "Quem", { select: true, children: opcoes })}
+                {campo(rel, setRel, "de", "Quem", {
+                  select: true,
+                  children: opcoes,
+                })}
                 {campo(rel, setRel, "tipo", "Relação (ex.: deve dinheiro a)")}
-                {campo(rel, setRel, "para", "Com quem", { select: true, children: opcoes })}
-                <Button type="submit" variant="contained"
-                  disabled={!rel.de || !rel.para || !rel.tipo.trim() || rel.de === rel.para}>
+                {campo(rel, setRel, "para", "Com quem", {
+                  select: true,
+                  children: opcoes,
+                })}
+                <Button
+                  type="submit"
+                  variant="contained"
+                  disabled={
+                    !rel.de ||
+                    !rel.para ||
+                    !rel.tipo.trim() ||
+                    rel.de === rel.para
+                  }
+                >
                   Ligar
                 </Button>
               </Stack>
             </Paper>
-            <TextField select label="Mostrar ligações de" value={foco} onChange={(e) => setFoco(e.target.value)}
-              SelectProps={{ displayEmpty: true }} InputLabelProps={{ shrink: true }}>
+            <TextField
+              select
+              label="Mostrar ligações de"
+              value={foco}
+              onChange={(e) => setFoco(e.target.value)}
+              SelectProps={{ displayEmpty: true }}
+              InputLabelProps={{ shrink: true }}
+            >
               <MenuItem value="">Todos</MenuItem>
               {opcoes}
             </TextField>
-            {!visiveis.length && <Typography>Nenhuma ligação ainda.</Typography>}
+            {!visiveis.length && (
+              <Typography>Nenhuma ligação ainda.</Typography>
+            )}
             {visiveis.map((r) => (
-              <Paper key={r.id} sx={{ p: 2, display: "flex", justifyContent: "space-between", gap: 2 }}>
-                <Typography><b>{nomeDe(r.de)}</b> {r.tipo} <b>{nomeDe(r.para)}</b></Typography>
-                <Button size="small" color="error" onClick={() => fazer(() => api.excluirRelacao(id, r.id))}>
+              <Paper
+                key={r.id}
+                sx={{
+                  p: 2,
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 2,
+                }}
+              >
+                <Typography>
+                  <b>{nomeDe(r.de)}</b> {r.tipo} <b>{nomeDe(r.para)}</b>
+                </Typography>
+                <Button
+                  size="small"
+                  color="error"
+                  onClick={() => fazer(() => api.excluirRelacao(id, r.id))}
+                >
                   Excluir
                 </Button>
               </Paper>
             ))}
           </>
         )}
+        {aba === 3 && <MapaMundi mesaId={id} />}
       </Stack>
     </Admin>
   );
