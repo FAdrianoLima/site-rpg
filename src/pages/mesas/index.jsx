@@ -514,6 +514,13 @@ export default function MesasPage() {
                       </Typography>
                     </Box>
 
+                    <Button
+                      variant="outlined"
+                      onClick={() => router.push(`/mesas/mapa/${mesa.id}`)}
+                    >
+                      Ver mapa
+                    </Button>
+
                     {podeGerenciar && (
                       <Stack
                         direction="row"

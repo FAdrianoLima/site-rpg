@@ -1,5 +1,5 @@
 import * as React from "react";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
 import { geoArea, geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import atlas from "world-atlas/countries-50m.json";
@@ -8,6 +8,8 @@ import {
   Box,
   Button,
   Chip,
+  MenuItem,
+  Paper,
   Stack,
   TextField,
   Typography,
@@ -41,11 +43,18 @@ function lerGeo(texto) {
   };
 }
 
-const vazio = { nacoes: [], donos: {}, geo: null };
+const vazio = { nacoes: [], donos: {}, geo: null, info: {}, visivel: false };
 
-export default function MapaMundi({ mesaId }) {
+export default function MapaMundi({ mesaId, somenteLeitura = false }) {
   const [mapa, setMapa] = React.useState(null);
-  const [pincel, setPincel] = React.useState("");
+  const [pincel, setPincel] = React.useState(null); // null: clicar abre os detalhes
+  const [alvo, setAlvo] = React.useState(null);
+  const [privado, setPrivado] = React.useState({});
+  const [npcs, setNpcs] = React.useState([]);
+  const refPrivado = React.useMemo(
+    () => doc(db, "mesas", mesaId, "notas", "mapa"),
+    [mesaId],
+  );
   const [nome, setNome] = React.useState("");
   const [cor, setCor] = React.useState("#a78bfa");
   const [zoom, setZoom] = React.useState(1);
@@ -56,14 +65,26 @@ export default function MapaMundi({ mesaId }) {
   );
 
   React.useEffect(() => {
-    getDoc(ref)
-      .then((s) => setMapa({ ...vazio, ...s.data() }))
-      .catch(() =>
-        setAviso([
-          "error",
-          "Não foi possível abrir o mapa. Confira as regras.",
-        ]),
-      );
+    const carregar = async () => {
+      const publico = await getDoc(ref);
+      if (!somenteLeitura) {
+        const [segredos, lista] = await Promise.all([
+          getDoc(refPrivado),
+          getDocs(collection(db, "mesas", mesaId, "npcs")),
+        ]);
+        setPrivado(segredos.data()?.itens || {});
+        setNpcs(lista.docs.map((d) => ({ id: d.id, nome: d.data().nome })));
+      }
+      setMapa({ ...vazio, ...publico.data() });
+    };
+    carregar().catch(() =>
+      setAviso([
+        "error",
+        somenteLeitura
+          ? "O mestre ainda não liberou este mapa."
+          : "Não foi possível abrir o mapa. Confira as regras.",
+      ]),
+    );
   }, [ref]);
 
   const desenho = React.useMemo(() => {
@@ -120,6 +141,7 @@ export default function MapaMundi({ mesaId }) {
     )
       return;
     mudar({ geo, donos: {} });
+    setAlvo(null);
   };
 
   const enviar = async (e) => {
@@ -128,9 +150,9 @@ export default function MapaMundi({ mesaId }) {
     if (!arquivo) return;
     try {
       const texto = await arquivo.text();
-      if (new Blob([texto]).size > 900000)
+      if (new Blob([texto]).size > 700000)
         throw new Error(
-          "Arquivo acima de 900 KB. Simplifique em mapshaper.org.",
+          "Arquivo acima de 700 KB. Simplifique em mapshaper.org.",
         );
       lerGeo(texto);
       trocarBase(texto);
@@ -140,58 +162,103 @@ export default function MapaMundi({ mesaId }) {
   };
 
   const salvar = () =>
-    setDoc(ref, mapa)
+    Promise.all([
+      setDoc(ref, mapa),
+      setDoc(refPrivado, { itens: privado }, { merge: true }),
+    ])
       .then(() => setAviso(["success", "Mapa salvo."]))
       .catch(() => setAviso(["error", "Não foi possível salvar o mapa."]));
 
+  const clicar = (r) => {
+    if (pincel !== null) return pintar(r.id);
+    const nacao = mapa.donos[r.id];
+    setAlvo({ regiao: r.id, nomeRegiao: r.nome, chave: nacao || `r${r.id}` });
+  };
+
+  const nacaoAlvo =
+    alvo && mapa.nacoes.find((n) => n.id === mapa.donos[alvo.regiao]);
+  const info = (alvo && mapa.info[alvo.chave]) || {};
+  const oculto = (alvo && privado[alvo.chave]) || {};
+  const mudarInfo = (k, v) =>
+    mudar({ info: { ...mapa.info, [alvo.chave]: { ...info, [k]: v } } });
+  const mudarOculto = (k, v) => {
+    setPrivado({ ...privado, [alvo.chave]: { ...oculto, [k]: v } });
+    setAviso(["info", "Há alterações não salvas."]);
+  };
+  const campo = (rotulo, valor, aoMudar) => (
+    <TextField
+      label={rotulo}
+      value={valor || ""}
+      multiline
+      minRows={2}
+      fullWidth
+      InputProps={{ readOnly: somenteLeitura }}
+      onChange={(e) => aoMudar(e.target.value)}
+    />
+  );
+
   return (
     <Stack spacing={2}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-        <TextField
-          label="Nova nação"
-          value={nome}
-          onChange={(e) => setNome(e.target.value)}
-          fullWidth
-        />
-        <input
-          type="color"
-          aria-label="Cor da nação"
-          value={cor}
-          onChange={(e) => setCor(e.target.value)}
-        />
-        <Button variant="outlined" disabled={!nome.trim()} onClick={criarNacao}>
-          Criar nação
-        </Button>
-      </Stack>
+      {!somenteLeitura && (
+        <>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
+            <TextField
+              label="Nova nação"
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              fullWidth
+            />
+            <input
+              type="color"
+              aria-label="Cor da nação"
+              value={cor}
+              onChange={(e) => setCor(e.target.value)}
+            />
+            <Button
+              variant="outlined"
+              disabled={!nome.trim()}
+              onClick={criarNacao}
+            >
+              Criar nação
+            </Button>
+          </Stack>
 
-      <Typography>
-        Escolha uma nação e clique nas regiões para pintar.
-      </Typography>
-      <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1}>
-        <Chip
-          label="Borracha"
-          variant={pincel ? "outlined" : "filled"}
-          onClick={() => setPincel("")}
-        />
-        {mapa.nacoes.map((n) => (
-          <Chip
-            key={n.id}
-            label={n.nome}
-            onClick={() => setPincel(n.id)}
-            sx={{
-              bgcolor: n.cor,
-              color: "#fff",
-              textShadow: "0 0 3px #000",
-              outline: pincel === n.id ? "3px solid white" : "none",
-            }}
-          />
-        ))}
-        {pincel && (
-          <Button color="error" size="small" onClick={excluirNacao}>
-            Excluir nação selecionada
-          </Button>
-        )}
-      </Stack>
+          <Typography>
+            Use &quot;Ver detalhes&quot; para abrir informações, ou escolha uma
+            nação para pintar.
+          </Typography>
+          <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1}>
+            <Chip
+              label="Ver detalhes"
+              variant={pincel === null ? "filled" : "outlined"}
+              onClick={() => setPincel(null)}
+            />
+            <Chip
+              label="Borracha"
+              variant={pincel === "" ? "filled" : "outlined"}
+              onClick={() => setPincel("")}
+            />
+            {mapa.nacoes.map((n) => (
+              <Chip
+                key={n.id}
+                label={n.nome}
+                onClick={() => setPincel(n.id)}
+                sx={{
+                  bgcolor: n.cor,
+                  color: "#fff",
+                  textShadow: "0 0 3px #000",
+                  outline: pincel === n.id ? "3px solid white" : "none",
+                }}
+              />
+            ))}
+            {pincel && (
+              <Button color="error" size="small" onClick={excluirNacao}>
+                Excluir nação selecionada
+              </Button>
+            )}
+          </Stack>
+        </>
+      )}
 
       <Box
         sx={{
@@ -211,7 +278,7 @@ export default function MapaMundi({ mesaId }) {
               <path
                 key={r.id}
                 d={r.d}
-                onClick={() => pintar(r.id)}
+                onClick={() => clicar(r)}
                 cursor="pointer"
                 fill={nacao?.cor || "#4b4a57"}
                 stroke={nacao?.cor || "#8b899a"}
@@ -237,25 +304,81 @@ export default function MapaMundi({ mesaId }) {
         >
           Aproximar
         </Button>
-        <Button component="label">
-          Enviar outro mapa
-          <input
-            hidden
-            type="file"
-            accept=".json,.geojson,.topojson"
-            onChange={enviar}
-          />
-        </Button>
-        {mapa.geo && (
-          <Button onClick={() => trocarBase(null)}>
-            Voltar ao globo atual
-          </Button>
+        {!somenteLeitura && (
+          <>
+            <Button component="label">
+              Enviar outro mapa
+              <input
+                hidden
+                type="file"
+                accept=".json,.geojson,.topojson"
+                onChange={enviar}
+              />
+            </Button>
+            {mapa.geo && (
+              <Button onClick={() => trocarBase(null)}>
+                Voltar ao globo atual
+              </Button>
+            )}
+            <Button variant="contained" onClick={salvar}>
+              Salvar mapa
+            </Button>
+            <Button onClick={() => mudar({ visivel: !mapa.visivel })}>
+              {mapa.visivel ? "Ocultar dos jogadores" : "Liberar aos jogadores"}
+            </Button>
+          </>
         )}
-        <Button variant="contained" onClick={salvar}>
-          Salvar mapa
-        </Button>
       </Stack>
       {aviso && <Alert severity={aviso[0]}>{aviso[1]}</Alert>}
+
+      {alvo && (
+        <Paper sx={{ p: 2 }}>
+          <Stack spacing={2}>
+            <Typography variant="h6">
+              {alvo.chave.startsWith("r") ? alvo.nomeRegiao : nacaoAlvo?.nome}
+            </Typography>
+            {nacaoAlvo && (
+              <Stack direction="row" spacing={1}>
+                <Chip
+                  label="Nação"
+                  onClick={() => setAlvo({ ...alvo, chave: nacaoAlvo.id })}
+                />
+                <Chip
+                  label={`Só ${alvo.nomeRegiao}`}
+                  onClick={() => setAlvo({ ...alvo, chave: `r${alvo.regiao}` })}
+                />
+              </Stack>
+            )}
+            {campo("História", info.historia, (v) => mudarInfo("historia", v))}
+            {campo("Organizações", info.organizacoes, (v) =>
+              mudarInfo("organizacoes", v),
+            )}
+            {campo("Personagens conhecidos", info.pessoas, (v) =>
+              mudarInfo("pessoas", v),
+            )}
+            {!somenteLeitura && (
+              <>
+                {campo("Segredos (só o mestre)", oculto.segredos, (v) =>
+                  mudarOculto("segredos", v),
+                )}
+                <TextField
+                  select
+                  label="NPCs daqui (só o mestre)"
+                  value={oculto.npcIds || []}
+                  SelectProps={{ multiple: true }}
+                  onChange={(e) => mudarOculto("npcIds", e.target.value)}
+                >
+                  {npcs.map((n) => (
+                    <MenuItem key={n.id} value={n.id}>
+                      {n.nome}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </>
+            )}
+          </Stack>
+        </Paper>
+      )}
     </Stack>
   );
 }
