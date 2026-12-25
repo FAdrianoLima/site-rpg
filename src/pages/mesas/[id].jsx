@@ -130,7 +130,7 @@ export default function PainelMestre() {
         <Tabs value={aba} onChange={(_, v) => setAba(v)} variant="scrollable">
           <Tab label="Jogadores" />
           <Tab label="NPCs" />
-          <Tab label="Ligações" />~
+          <Tab label="Ligações" />
           <Tab label="Mapa" />
         </Tabs>
 
