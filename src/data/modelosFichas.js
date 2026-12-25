@@ -1,4 +1,8 @@
+import { modeloEgide } from "./fichaEgide";
+
 export const MODELOS_FICHAS = {
+  egide: modeloEgide,
+
   noDie: {
     id: "noDie",
     codigo: "no-die",
@@ -197,6 +201,10 @@ export function identificarModelo(sistema = {}) {
 
   if (texto.includes("no die") || texto.includes("nodie")) {
     return MODELOS_FICHAS.noDie;
+  }
+
+  if (texto.includes("egide")) {
+    return MODELOS_FICHAS.egide;
   }
 
   if (

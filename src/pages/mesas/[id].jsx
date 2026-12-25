@@ -1,5 +1,6 @@
 import * as React from "react";
 import MapaMundi from "../../components/MapaMundi";
+import RedeNPCs from "../../components/RedeNPCs";
 import { useRouter } from "next/router";
 import { onAuthStateChanged } from "firebase/auth";
 import {
@@ -204,8 +205,28 @@ export default function PainelMestre() {
             </Box>
           </>
         )}
-
         {aba === 1 && (
+          <RedeNPCs
+            mesaId={id}
+            npcs={npcs}
+            relacoes={relacoes}
+            fichas={fichas}
+            fazer={fazer}
+          />
+        )}
+
+        {aba === 2 && <MapaMundi mesaId={id} />}
+
+        {aba === 3 && <MapaMundi mesaId={id} />}
+      </Stack>
+    </Admin>
+  );
+}
+
+{
+  /*
+  
+    {aba === 1 && (
           <>
             <Paper
               component="form"
@@ -347,8 +368,6 @@ export default function PainelMestre() {
             ))}
           </>
         )}
-        {aba === 3 && <MapaMundi mesaId={id} />}
-      </Stack>
-    </Admin>
-  );
+  
+  */
 }
