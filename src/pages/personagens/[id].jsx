@@ -12,6 +12,8 @@ import {
   updateDoc,
 } from "firebase/firestore";
 
+import EgideSheet from "../../data/EgideSheet";
+
 import { auth, db } from "../../../firebase-config";
 import Admin from "../../components/admin";
 import {
@@ -413,6 +415,8 @@ export default function FichaPersonagem() {
             ...(dados.sanidadeCyberpunk || {}),
           },
         };
+      } else if (modelo.id === "egide") {
+        dadosConvertidos = { ...dados };
       } else {
         // Mantém o salvamento original dos modelos D&D.
         dadosConvertidos = {};
@@ -579,6 +583,13 @@ export default function FichaPersonagem() {
             />
           ) : ficha.sistemaId === "cyberpunk" || modelo.id === "cyberpunk" ? (
             <CyberpunkSheet
+              dados={dados}
+              onChange={setDados}
+              podeEditar={podeEditar}
+              salvando={salvando}
+            />
+          ) : modelo.id === "egide" ? (
+            <EgideSheet
               dados={dados}
               onChange={setDados}
               podeEditar={podeEditar}
