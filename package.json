@@ -21,6 +21,7 @@
     "@mui/x-date-pickers": "^6.12.1",
     "axios": "^1.13.2",
     "basic-ftp": "^5.0.5",
+    "d3-geo": "^3.1.2",
     "dayjs": "^1.11.10",
     "firebase": "^10.5.2",
     "firebase-admin": "^13.6.0",
@@ -33,7 +34,9 @@
     "react-material-ui-carousel": "^3.4.2",
     "redis": "^4.6.11",
     "styled-components": "^5.3.5",
-    "sweetalert2": "^11.6.13"
+    "sweetalert2": "^11.6.13",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.13",
